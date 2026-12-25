@@ -187,3 +187,77 @@ const stamp=at=>{const d=new Date(at);return Number.isNaN(+d)?'':d.toLocaleStrin
 function apply(data){Object.assign(D,selectServicePoint(data));render()}
 async function refreshContent(){if(busy)return;if(!cfg.csvUrl){status.textContent='Dữ liệu khởi tạo · Chưa kết nối Google Sheets';return}busy=true;$('#refreshData').disabled=true;status.textContent='Đang đồng bộ nội dung…';try{const csv=await YHSync.fetchCSV(cfg.csvUrl);const next=selectServicePoint(YHSync.decode(csv,BASE));const at=YHSync.writeCache(cfg.csvUrl,csv);if(JSON.stringify(next)!==JSON.stringify(D))apply(next);status.textContent='Đã tải dữ liệu · '+stamp(at)}catch(e){const saved=YHSync.readCache(cfg.csvUrl,BASE);if(saved){selectServicePoint(saved.data);if(JSON.stringify(saved.data)!==JSON.stringify(D))apply(saved.data);status.textContent='Dùng bản đã lưu · '+stamp(saved.at)}else{apply(BASE);status.textContent='Chưa tải được nguồn · Dùng dữ liệu khởi tạo'}console.warn('Đồng bộ:',e.message)}finally{busy=false;$('#refreshData').disabled=false}}
 $('#refreshData').onclick=refreshContent;const saved=cfg.csvUrl&&YHSync.readCache(cfg.csvUrl,BASE);if(saved)apply(saved.data);refreshContent();window.addEventListener('online',refreshContent);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshContent()});setInterval(()=>{if(!document.hidden&&navigator.onLine)refreshContent()},300000);
+
+// Yên Hòa số • Hiển thị số lượt mở, dùng chung cho các thiết bị.
+;(() => {
+ 'use strict';
+ const endpoint='https://script.google.com/macros/s/AKfycby8rFNYHxT_Kr7KGlJS6O0xLYrfYWkarfIGZNOPYNqhtPRXkNzeL5J8dC8uNkdxej84KQ/exec';
+ const baseline=3000;
+ const footer=document.querySelector('footer.foot')||document.querySelector('footer');
+ if(!footer||document.getElementById('yh-visits'))return;
+ const panel=document.createElement('div');panel.id='yh-visits';
+ panel.innerHTML='<div class="yh-counter-line"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><span>Tổng lượt truy cập</span><strong aria-live="polite">—</strong></div>';
+ const style=document.createElement('style');
+ style.textContent='#yh-visits{margin:12px auto 0;font:14px/1.5 system-ui,sans-serif;color:#244e5b;text-align:center;max-width:410px;overflow-wrap:anywhere}#yh-visits .yh-counter-line{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;line-height:1.35;font-weight:600}#yh-visits svg{color:#09796e}#yh-visits strong{color:#07685e;font-size:21px;letter-spacing:.015em;font-weight:780;font-variant-numeric:tabular-nums}#yh-visits small{display:block;color:#4c6671;font-size:12px;line-height:1.5;margin-top:4px}';
+ document.head.append(style);footer.append(panel);
+ const value=panel.querySelector('strong');
+ const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+ 
+ const key='yh-session-v1:'+endpoint,cacheKey='yh-total-v1:'+endpoint;
+ let stamp=0,latest=null,busy=false,lastRead=0;
+ const valid=n=>Number.isSafeInteger(n)&&n>=0&&Number.isSafeInteger(n+baseline);
+ try{
+  stamp=Number(sessionStorage.getItem(key))||0;
+  const old=localStorage.getItem(cacheKey);
+  if(old!==null&&valid(Number(old)))latest=Number(old);
+ }catch{}
+ function show(n,status=''){
+  value.textContent=n===null?'—':fmt(baseline+n);
+  
+ }
+ show(latest,'Đang cập nhật');
+ async function request(increment){
+  const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),16000);
+  try{
+   const opt={method:increment?'POST':'GET',credentials:'omit',cache:'no-store',redirect:'follow',referrerPolicy:'no-referrer',signal:ac.signal};
+   if(increment){opt.headers={'Content-Type':'text/plain;charset=UTF-8'};opt.body='yenhoa-open-v1';opt.keepalive=true;}
+   const r=await fetch(endpoint,opt);
+   if(!r.ok)throw Error('network');
+   const data=await r.json();
+   if(data.app!=='yenhoa-counter-v1'||data.ok!==true||!valid(data.visits))throw Error('data');
+   return data.visits;
+  } finally{clearTimeout(timer);}
+ }
+ async function update(){
+  if(document.hidden||busy)return;
+  if(navigator.onLine===false){show(latest,latest===null?'Ngoại tuyến':'Bản đã lưu');return;}
+  const now=Date.now();
+  let increment=!stamp||now-stamp>=1800000||stamp>now;
+  stamp=now;
+  try{sessionStorage.setItem(key,String(stamp));}catch{}
+  if(!increment&&lastRead&&now-lastRead<60000)return;
+  busy=true;
+  try{
+   let n;
+   try{n=await request(increment);}
+   catch(err){
+    // Không gửi lại thao tác tăng khi mất phản hồi vì máy chủ có thể đã ghi thành công.
+    if(!increment)throw err;
+    n=await request(false);
+   }
+   latest=n;lastRead=Date.now();
+   try{localStorage.setItem(cacheKey,String(n));}catch{}
+   show(n);
+  }catch{show(latest,latest===null?'Chưa tải được số lượt':'Bản đã lưu');}
+  finally{busy=false;}
+ }
+ const active=()=>{if(document.hidden)return;const now=Date.now();if(!stamp||now-stamp>=1800000||now<stamp){update();return;}
+ if(now-stamp>1000){stamp=now;try{sessionStorage.setItem(key,String(stamp));}catch{}}};
+ document.addEventListener('visibilitychange',update);
+ document.addEventListener('click',active,true);
+ document.addEventListener('keydown',active,true);
+ window.addEventListener('hashchange',active);
+ window.addEventListener('online',update);
+ window.addEventListener('pageshow',e=>{if(e.persisted)update()});
+ update();
+})();
