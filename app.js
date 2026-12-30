@@ -174,11 +174,11 @@ function supportPage(view){
 
 function mapsPage(k){const descriptions={heritage:'Khám phá các di tích và không gian văn hóa trên địa bàn.',shopping:'Tra cứu địa điểm mua sắm, trung tâm thương mại và siêu thị.'};return head(k,descriptions[k])+searchBox('listSearch','Tìm địa điểm…')+`<div id="mapArea"></div><div class="section-head"><h2>Danh sách địa điểm</h2><span class="small" id="count"></span></div><div id="list" class="location-grid"></div>`}
 function drawMap(k,rows){if(!rows.length){const my=safeURL(D.maps[k]);$('#mapArea').innerHTML=my&&/^https:\/\/www\.google\.com\/maps\/d\/embed\?/.test(my)?`<div class="card"><iframe class="mapframe" title="Bản đồ tổng hợp" src="${esc(my)}" loading="lazy"></iframe>${ext(my,'Mở bản đồ')}</div>`:'';$('#list').innerHTML='<p class="empty">Không tìm thấy địa điểm.</p>';$('#count').textContent='0 địa điểm';return}if(chosen>=rows.length)chosen=0;const x=rows[chosen];let my=safeURL(D.maps[k]);if(my&&!/^https:\/\/www\.google\.com\/maps\/d\/embed\?/.test(my))my='';$('#mapArea').innerHTML=`<section class="card"><span class="meta">${my?'BẢN ĐỒ TỔNG HỢP':'ĐỊA ĐIỂM ĐANG CHỌN'}</span><h3>${esc(my?byId(k)[1]:x.name)}</h3><iframe class="mapframe" title="${esc(my?'Bản đồ tổng hợp':x.name)}" src="${esc(my||mapEmbed(x))}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><p class="small">${my?'Bản đồ do quản trị viên cập nhật.':'Chọn một địa điểm bên dưới để xem ghim vị trí. Bản đồ tìm kiếm theo tên và địa chỉ; đối chiếu thực tế trước khi đi.'}</p>${my?ext(my,'Mở bản đồ tổng hợp','primary'):ext(mapSearch(x),'Mở Google Maps','primary')} ${ext(mapDir(x),'Chỉ đường')}</section>`;$('#count').textContent=rows.length+' địa điểm';$('#list').innerHTML=rows.map((r,i)=>`<article class="card ${i===chosen?'selected':''}"><h3>${esc(r.name)}</h3><p>${esc(r.address)}</p><p class="small">${esc(r.description)}</p><div class="actions"><button type="button" class="secondary" data-pick="${i}" aria-pressed="${i===chosen}">Xem trên bản đồ</button>${ext(mapDir(r),'Chỉ đường')}${ext(r.source,'Nguồn')}</div></article>`).join('');$('#list').querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{chosen=Number(b.dataset.pick);drawMap(k,rows);$('#mapArea').scrollIntoView({block:'start',behavior:'smooth'})})}
-function learning(){return head('learning','Hướng dẫn ngắn, dễ thực hành. Học liệu tham khảo giúp nâng cao kỹ năng số trong cuộc sống hằng ngày.')+searchBox('listSearch','Tìm học liệu…')+'<div id="list"></div>'}
+function learning(){return head('learning','')+"<section id=\"yhstudy\"><style>\n#yhstudy{font:16px/1.5 system-ui;color:#14384a;margin:15px auto 28px}#yhstudy *{box-sizing:border-box}#yhstudy .top{background:linear-gradient(120deg,#095b72,#087b70);color:white;padding:20px;border-radius:20px}#yhstudy .top strong{font-size:23px;display:block;color:white}#yhstudy .tabs,#yhstudy .res{display:flex;gap:7px;margin:13px 0;flex-wrap:wrap}#yhstudy button,#yhstudy .res a{background:#e2efef;color:#155668;flex:1;border:0;border-radius:13px;cursor:pointer;padding:13px 6px;text-align:center;font:650 15px/1.4 system-ui}#yhstudy button[aria-pressed=true]{background:#066d63;color:white}#yhstudy small{display:block;font-size:13px;font-weight:400;margin-top:4px}#yhstudy [hidden]{display:none!important}#yhstudy input{width:100%;background:white;border:1px solid #b3cfcf;border-radius:13px;padding:14px;font:16px system-ui;margin:6px 0;color:#14384a}#yhstudy details{background:white;border:1px solid #dae8eb;border-radius:15px;margin:9px 0}#yhstudy summary{padding:15px;cursor:pointer;font-weight:650;color:#08675f}#yhstudy a{text-decoration:none}#yhstudy .lesson{display:block;padding:13px 14px;border-top:1px solid #e0eeee;color:#193849;font-weight:600}#yhstudy .lesson small{color:#087068}#yhstudy .lesson:hover{background:#edfaf8}#yhstudy p{font-size:14px;color:#4f6572;margin:10px 0}#yhstudy .res a{font-size:14px;flex-basis:27%}#yhstudy .tabs button{min-width:125px}#yhstudy footer{font-size:13px;color:#506575;padding:10px 0}</style>\n<div class=\"top\">HÀ NỘI　 /　 HỌC LIỆU SỐ<strong>Bạn muốn học gì?</strong>Chọn đối tượng rồi mở một chuyên đề.</div><div class=\"tabs\"><button type=\"button\" value=\"0\" aria-pressed=\"true\" onclick=\"const r=this.closest('section');r.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===this));r.querySelectorAll('article').forEach(a=>a.hidden=a.dataset.id!==this.value);const t=r.querySelector('input');t.value='';t.dispatchEvent(new Event('input'))\">Công dân<small>7 nhóm · 26 chuyên đề</small></button><button type=\"button\" value=\"1\" aria-pressed=\"false\" onclick=\"const r=this.closest('section');r.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===this));r.querySelectorAll('article').forEach(a=>a.hidden=a.dataset.id!==this.value);const t=r.querySelector('input');t.value='';t.dispatchEvent(new Event('input'))\">Cán bộ, công chức<small>8 nhóm · 20 chuyên đề</small></button></div><input type=\"search\" placeholder=\"Tìm bài, ví dụ AI, chữ ký số…\" aria-label=\"Tìm chuyên đề\" oninput=\"const r=this.closest('section'),f=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replaceAll('đ','d'),q=f(this.value.trim()).split(/\\s+/);let n=0;for(let d of r.querySelectorAll('article:not([hidden]) details')){let m=0;for(let a of d.querySelectorAll('.lesson')){a.hidden=!q.every(k=>f(a.textContent+' '+d.querySelector('summary').textContent+' '+a.dataset.tags).includes(k));if(!a.hidden)m++}d.hidden=!m;d.open=!!this.value.trim()&&m>0;n+=m}r.querySelector('output').textContent=n?'':'Không tìm thấy. Thử từ ngắn hơn hoặc đổi nhóm người học.'\"><output aria-live=\"polite\"></output><article data-id=\"0\" ><p>Công dân thành phố Hà Nội · Phiên bản 1.0</p><details><summary>1. Kiến thức số</summary><a class=\"lesson\" data-tags=\"Ai Dịch OTP QR Thanh VNeID ai công dịch iHanoi khẩu lừa mật thanh toán vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-1.1.pdf\">1.1 · Kiến thức về chuyển đổi số<small>Mở PDF ↗　31 trang　·　267 KB</small></a><a class=\"lesson\" data-tags=\"AI Dịch OTP VNeID ai công dịch iHanoi khẩu lừa mật thanh toán vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-1.2.pdf\">1.2 · Kiến thức về công nghệ số<small>Mở PDF ↗　30 trang　·　262 KB</small></a><a class=\"lesson\" data-tags=\"AI Dịch OTP VNeID công dịch iHanoi khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-1.3.pdf\">1.3 · Kiến thức về trí tuệ nhân tạo (AI)<small>Mở PDF ↗　29 trang　·　266 KB</small></a></details><details><summary>2. Sử dụng thiết bị số và phần mềm</summary><a class=\"lesson\" data-tags=\"Dịch Mật OTP ai công dịch khẩu lừa mật thanh toán vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-2.1.pdf\">2.1 · Sử dụng thiết bị số<small>Mở PDF ↗　28 trang　·　261 KB</small></a><a class=\"lesson\" data-tags=\"Dịch OTP QR Thanh VNeID ai công dịch iHanoi khẩu lừa mật thanh toán vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-2.2.pdf\">2.2 · Sử dụng các phần mềm, ứng dụng phổ biến<small>Mở PDF ↗　30 trang　·　262 KB</small></a></details><details><summary>3. Khai thác thông tin và dữ liệu số</summary><a class=\"lesson\" data-tags=\"AI Dịch Mật OTP QR ai công iHanoi khẩu lừa mật thanh toán vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-3.1.pdf\">3.1 · Duyệt/tìm kiếm/lọc dữ liệu, thông tin và nội dung số<small>Mở PDF ↗　29 trang　·　263 KB</small></a><a class=\"lesson\" data-tags=\"AI Dịch OTP ai công iHanoi khẩu lừa mật vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-3.2.pdf\">3.2 · Đánh giá dữ liệu, thông tin và nội dung số<small>Mở PDF ↗　29 trang　·　262 KB</small></a><a class=\"lesson\" data-tags=\"Dịch OTP VNeID ai công iHanoi khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-3.3.pdf\">3.3 · Quản lý dữ liệu, thông tin, nội dung số<small>Mở PDF ↗　31 trang　·　264 KB</small></a></details><details><summary>4. Giao tiếp và cộng tác trên môi trường số</summary><a class=\"lesson\" data-tags=\"Dịch OTP ai công iHanoi khẩu mật thanh toán vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-4.1.pdf\">4.1 · Tương tác thông qua công nghệ số<small>Mở PDF ↗　29 trang　·　260 KB</small></a><a class=\"lesson\" data-tags=\"Ai Dịch OTP QR ai công khẩu lừa mật vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-4.2.pdf\">4.2 · Chia sẻ dữ liệu, thông tin và nội dung số thông qua công nghệ số<small>Mở PDF ↗　29 trang　·　260 KB</small></a><a class=\"lesson\" data-tags=\"Chữ Dịch Mật OTP Thanh VNeID ai chữ công dịch khẩu ký mật số thanh toán vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-4.3.pdf\">4.3 · Thực thi quyền, nghĩa vụ của công dân trên không gian số<small>Mở PDF ↗　30 trang　·　264 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai Chữ Dịch OTP ai chữ công khẩu ký mật số vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-4.4.pdf\">4.4 · Cộng tác thông qua công nghệ số<small>Mở PDF ↗　30 trang　·　262 KB</small></a><a class=\"lesson\" data-tags=\"Ai Dịch OTP ai công khẩu lừa mật vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-4.5.pdf\">4.5 · Thực hiện quy tắc ứng xử trên không gian mạng<small>Mở PDF ↗　29 trang　·　261 KB</small></a><a class=\"lesson\" data-tags=\"Dịch OTP QR VNeID VneID ai chữ công dịch khẩu ký lừa mật số vneid vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-4.6.pdf\">4.6 · Quản lý danh tính số<small>Mở PDF ↗　30 trang　·　262 KB</small></a></details><details><summary>5. Sáng tạo nội dung số</summary><a class=\"lesson\" data-tags=\"AI Dịch OTP ai công dịch khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-5.1.pdf\">5.1 · Tạo nội dung số<small>Mở PDF ↗　30 trang　·　267 KB</small></a><a class=\"lesson\" data-tags=\"AI Dịch OTP ai công khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-5.2.pdf\">5.2 · Tích hợp và sáng tạo nội dung số<small>Mở PDF ↗　29 trang　·　265 KB</small></a><a class=\"lesson\" data-tags=\"Dịch OTP ai công khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-5.3.pdf\">5.3 · Tuân thủ quy định về bản quyền, giấy phép<small>Mở PDF ↗　29 trang　·　262 KB</small></a><a class=\"lesson\" data-tags=\"AI Dịch OTP QR ai công dịch khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-5.4.pdf\">5.4 · Lập trình<small>Mở PDF ↗　30 trang　·　265 KB</small></a></details><details><summary>6. Bảo vệ an toàn</summary><a class=\"lesson\" data-tags=\"Dịch Lừa Mật OTP QR VNeID ai công dịch khẩu lừa mật vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-6.1.pdf\">6.1 · Bảo vệ thiết bị<small>Mở PDF ↗　30 trang　·　265 KB</small></a><a class=\"lesson\" data-tags=\"Ai Dịch OTP VNeID ai công khẩu lừa mật thanh toán vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-6.2.pdf\">6.2 · Bảo vệ dữ liệu cá nhân và quyền riêng tư<small>Mở PDF ↗　30 trang　·　265 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai Dịch Lừa OTP ai công dịch khẩu lừa mật vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-6.3.pdf\">6.3 · Bảo vệ sức khỏe thể chất và tinh thần<small>Mở PDF ↗　28 trang　·　263 KB</small></a><a class=\"lesson\" data-tags=\"Dịch OTP QR công khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-6.4.pdf\">6.4 · Bảo vệ môi trường<small>Mở PDF ↗　30 trang　·　265 KB</small></a></details><details><summary>7. Giải quyết vấn đề bằng công nghệ số</summary><a class=\"lesson\" data-tags=\"AI Ai Dịch Mật OTP QR VNeID ai công dịch khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-7.1.pdf\">7.1 · Giải quyết vấn đề kỹ thuật<small>Mở PDF ↗　29 trang　·　267 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai Dịch OTP VNeID ai công dịch iHanoi khẩu mật thanh toán vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-7.2.pdf\">7.2 · Xác định nhu cầu, lựa chọn giải pháp công nghệ<small>Mở PDF ↗　32 trang　·　269 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai Dịch OTP ai công dịch khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-7.3.pdf\">7.3 · Sáng tạo nhờ công nghệ số<small>Mở PDF ↗　30 trang　·　270 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai Dịch OTP VNeID ai công khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-7.4.pdf\">7.4 · Xác định khoảng cách về năng lực số<small>Mở PDF ↗　34 trang　·　276 KB</small></a></details><p><strong>Tài liệu cùng bộ</strong> · Mở thư mục và tìm theo mã chuyên đề.</p><div class=\"res\"><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/drive/folders/1zQ0vAjab74bYDqCNLeV4t1rU5PCVyU_W\">Video ↗</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/drive/folders/1taX5Sm1AGkJcQInGfO7CIipzqdzOIDVy\">Trình chiếu ↗</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/drive/folders/14DCFMHoO6d58173VKuEErtRSdPhUM7qE\">Câu hỏi ↗</a></div><p>Nguồn: Sở Khoa học và Công nghệ Hà Nội · QĐ 2833/QĐ-SKHCN ngày 25/12/2026. Các bản PDF trích từ giáo trình kèm theo. Thư mục ngoài có thể yêu cầu quyền truy cập.</p></article><article data-id=\"1\" hidden><p>Đảng viên, cán bộ, công chức, viên chức và người lao động trong hệ thống chính trị thành phố Hà Nội · Phiên bản 2.0</p><details><summary>1. Nhận thức số và tư duy chuyển đổi số</summary><a class=\"lesson\" data-tags=\"AI Ai ai công dịch iHanoi vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-1.1.pdf\">1.1 · Nhận thức về chuyển đổi số, đổi mới sáng tạo<small>Mở PDF ↗　40 trang　·　331 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai VNeID ai công dịch khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-1.2.pdf\">1.2 · Nhận thức về công nghệ số, dữ liệu số, AI<small>Mở PDF ↗　34 trang　·　286 KB</small></a></details><details><summary>2. Khai thác dữ liệu và thông tin</summary><a class=\"lesson\" data-tags=\"AI Dịch OTP ai công dịch vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-2.1.pdf\">2.1 · Tìm kiếm, lọc, khai thác thông tin<small>Mở PDF ↗　32 trang　·　276 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai OTP QR ai\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-2.2.pdf\">2.2 · Kiểm chứng, xác thực dữ liệu, thông tin<small>Mở PDF ↗　34 trang　·　285 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai ai\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-2.3.pdf\">2.3 · Quản lý, lưu trữ, phân tích dữ liệu công việc<small>Mở PDF ↗　38 trang　·　319 KB</small></a></details><details><summary>3. Giao tiếp, hợp tác và thực thi công vụ trên môi trường số</summary><a class=\"lesson\" data-tags=\"AI Ai ai khẩu mật\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-3.1.pdf\">3.1 · Giao tiếp và phối hợp trên môi trường số<small>Mở PDF ↗　29 trang　·　259 KB</small></a><a class=\"lesson\" data-tags=\"AI CHỮ Chữ Dịch KÝ SỐ VNeID ai chữ công khẩu ký mật số vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-3.2.pdf\">3.2 · Danh tính số, chữ ký số, tài khoản công vụ<small>Mở PDF ↗　27 trang　·　253 KB</small></a><a class=\"lesson\" data-tags=\"AI Dịch ai chữ công dịch iHanoi khẩu ký mật số vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-3.3.pdf\">3.3 · Quy tắc ứng xử số, phục vụ người dân, doanh nghiệp<small>Mở PDF ↗　32 trang　·　276 KB</small></a></details><details><summary>4. Sáng tạo nội dung số và tự động hóa công việc</summary><a class=\"lesson\" data-tags=\"AI ai công dịch vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-4.1.pdf\">4.1 · Soạn thảo, tái tạo, tích hợp nội dung số<small>Mở PDF ↗　34 trang　·　285 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai Excel ai\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-4.2.pdf\">4.2 · Tự động hóa tác vụ và tối ưu hóa quy trình<small>Mở PDF ↗　31 trang　·　279 KB</small></a></details><details><summary>5. An toàn thông tin, bảo mật dữ liệu và sử dụng AI có trách nhiệm</summary><a class=\"lesson\" data-tags=\"AI Mật OTP ai chữ khẩu ký mật số\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-5.1.pdf\">5.1 · Bảo vệ thiết bị, tài khoản, hệ thống<small>Mở PDF ↗　27 trang　·　250 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai ai khẩu mật\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-5.2.pdf\">5.2 · Bảo vệ dữ liệu cá nhân, dữ liệu nội bộ, bí mật nhà nước<small>Mở PDF ↗　31 trang　·　264 KB</small></a><a class=\"lesson\" data-tags=\"AI ai công dịch vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-5.3.pdf\">5.3 · Sử dụng AI có trách nhiệm<small>Mở PDF ↗　32 trang　·　274 KB</small></a></details><details><summary>6. Giải quyết vấn đề và cải tiến quy trình bằng công nghệ số</summary><a class=\"lesson\" data-tags=\"AI Ai ai công dịch khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-6.1.pdf\">6.1 · Xác định nhu cầu, lựa chọn giải pháp công nghệ<small>Mở PDF ↗　29 trang　·　257 KB</small></a><a class=\"lesson\" data-tags=\"Ai Dịch ai chữ công ký số vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-6.2.pdf\">6.2 · Cải tiến, tái cấu trúc quy trình số<small>Mở PDF ↗　29 trang　·　259 KB</small></a></details><details><summary>7. Khai thác hệ thống thông tin và nền tảng số dùng chung của Thành phố</summary><a class=\"lesson\" data-tags=\"ai iHanoi\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-7.1.pdf\">7.1 · Sử dụng hệ thống thông tin, nền tảng dùng chung<small>Mở PDF ↗　26 trang　·　247 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai ai iHanoi\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-7.2.pdf\">7.2 · Khai thác dashboard, báo cáo, dữ liệu điều hành<small>Mở PDF ↗　26 trang　·　249 KB</small></a><a class=\"lesson\" data-tags=\"Ai ai công dịch khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-7.3.pdf\">7.3 · Tuân thủ liên thông, chia sẻ dữ liệu<small>Mở PDF ↗　27 trang　·　254 KB</small></a></details><details><summary>8. Lãnh đạo số và quản trị thay đổi</summary><a class=\"lesson\" data-tags=\"AI Ai ai chữ ký số\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-8.1.pdf\">8.1 · Lãnh đạo chuyển đổi số và quản trị thay đổi<small>Mở PDF ↗　30 trang　·　268 KB</small></a><a class=\"lesson\" data-tags=\"Ai ai chữ iHanoi khẩu ký mật số\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-8.2.pdf\">8.2 · Ra quyết định dựa trên dữ liệu và chịu trách nhiệm kết quả<small>Mở PDF ↗　31 trang　·　272 KB</small></a></details><p><strong>Tài liệu cùng bộ</strong> · Mở thư mục và tìm theo mã chuyên đề.</p><div class=\"res\"><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/drive/folders/1OK8LmK6TaS8SM_MICejZljuB2IIB2Be6\">Video ↗</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/drive/folders/1dHK1ysJgjHagqsrWR2Ej0n0C3EhtTEgX\">Trình chiếu ↗</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/drive/folders/1WbSWIVv46Rn-ap3Hk9Mkl6u1MfpNWaZU\">Câu hỏi ↗</a></div><p>Nguồn: Sở Khoa học và Công nghệ Hà Nội · QĐ 2597/QĐ-SKHCN ngày 02/12/2026. Các bản PDF trích từ giáo trình kèm theo. Thư mục ngoài có thể yêu cầu quyền truy cập.</p></article></section>"+'<h2>Hướng dẫn thực hành</h2>'+ searchBox('listSearch','Tìm học liệu…')+'<div id="list"></div>'}
 function guide(g){return head('learning','Học liệu tham khảo')+`<article class="card guide"><span class="pill">${esc(g.tag)}</span><h2 style="margin:12px 0">${esc(g.title)}</h2><p>${esc(g.text)}</p>${g.steps.length?`<ol>${g.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}<div class="actions">${ext(g.url,'Truy cập nguồn chính thức')}${g.file?ext(g.file,'Tải tài liệu'):''}<a class="secondary" href="#learning">← Tất cả học liệu</a></div></article>`}
 function contact(){let c=D.contact;return head('contact','Thông tin liên hệ được công khai trên Trang thông tin điện tử phường.')+`<article class="card"><h2>${esc(c.name)}</h2><p>${esc(c.address)}</p><div class="actions"><a class="primary" href="tel:${esc(c.phone)}">${I('contact')} ${esc(c.displayPhone)}</a><a class="secondary" href="mailto:${esc(c.email)}">Gửi email</a></div><p>${esc(c.email)}</p>${ext(D.portal,'Trang thông tin điện tử')}${ext(c.source,'Nguồn')}</article><article class="card"><h3>Vị trí trụ sở</h3><iframe title="Trụ sở UBND phường Yên Hòa" class="mapframe" loading="lazy" src="${esc(mapEmbed(c))}"></iframe><div class="actions">${ext(mapDir(c),'Chỉ đường','primary')}</div></article>`}
 function navigation(k){$('#bottom').innerHTML=[['home','Trang chủ','home'],['news','Tin tức','news'],['maps','Bản đồ','map'],['contact','Liên hệ','contact']].map(([id,label,icon])=>`<a href="#${id}" ${id===k||(id==='maps'&&['support','heritage','shopping'].includes(k))?'aria-current="page"':''}>${I(icon)}<span>${label}</span></a>`).join('')}
-function render(){let k=location.hash.slice(1)||'home';const g=k.startsWith('guide/')?D.learning.find(x=>x.id===k.slice(6)):null;if(!byId(k)&&!['home','maps'].includes(k)&&!g)k='home';chosen=0;const v=$('#view');navigation(k);if(g){v.innerHTML=guide(g)}else if(k==='home'){v.innerHTML=home();$('#homeSearch').oninput=e=>{let rows=sections.filter(s=>match(s.slice(1,3).join(' '),e.target.value));const q=e.target.value.trim();$('#tiles').innerHTML=rows.length?rows.map(tile).join(''):'<p class="empty">Không tìm thấy tiện ích phù hợp.</p>';const hits=q?YHSync.groups.flatMap(key=>filterList(D[key],q).map(x=>({key,x}))).slice(0,15):[];$('#homeResults').innerHTML=q?`<div class="card"><h3>Kết quả nội dung</h3>${hits.map(({key,x})=>`<p><a href="#${key==='learning'?'guide/'+esc(x.id):key}">${esc(x.title||x.name)}</a> <span class="small">· ${esc(byId(key)[1])}</span></p>`).join('')||'<p>Không tìm thấy nội dung.</p>'}</div>`:''}}else if(k==='maps'){v.innerHTML=head('maps','Chọn loại địa điểm bạn muốn tìm.')+`<div class="tiles">${['support','heritage','shopping'].map(x=>tile(byId(x))).join('')}</div>`}else if(k==='support'){supportPage(v);return}else if(['heritage','shopping'].includes(k)){v.innerHTML=mapsPage(k);drawMap(k,D[k]);$('#listSearch').oninput=e=>{chosen=0;drawMap(k,filterList(D[k],e.target.value))}}else if(k==='contact'){v.innerHTML=contact()}else if(k==='learning'){v.innerHTML=learning();const draw=q=>{$('#list').innerHTML=filterList(D.learning,q).map(x=>`<article class="card"><span class="meta">${esc(x.tag)}</span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><a class="primary" href="#guide/${esc(x.id)}">Đọc hướng dẫn →</a></article>`).join('')||'<p class="empty">Không tìm thấy học liệu.</p>'};draw('');$('#listSearch').oninput=e=>draw(e.target.value)}else if(k==='dvc'){v.innerHTML=head(k,'Truy cập hệ thống dịch vụ công quốc gia.')+ext(D.dvc,'Mở Cổng Dịch vụ công Quốc gia','primary')}else{const desc={news:'Tối đa 10 tin mới nhất từ Trang thông tin điện tử phường Yên Hòa.',business:'Thông tin và đường dẫn hỗ trợ hộ kinh doanh, doanh nghiệp.',policy:'Tra cứu thông tin và văn bản từ các nguồn chính thức.'};v.innerHTML=head(k,desc[k])+(k==='news'?newsUpdated():'')+searchBox('listSearch','Tìm nội dung…')+`<div id="list" class="${k==='news'?'news-feed':''}"></div>`+ (k==='news'?`<div class="card">${ext(D.portal,'Xem tin mới nhất','primary')}</div>`:'');const draw=q=>{const rows=filterList(D[k],q);$('#list').innerHTML=k==='news'?newsFeed(rows,!q.trim()):rows.map(card).join('')||'<p class="empty">Không tìm thấy nội dung.</p>'};draw('');$('#listSearch').oninput=e=>draw(e.target.value)}window.scrollTo(0,0)}
+function render(){let k=location.hash.slice(1)||'home';const g=k.startsWith('guide/')?D.learning.find(x=>x.id===k.slice(6)):null;if(!byId(k)&&!['home','maps'].includes(k)&&!g)k='home';chosen=0;const v=$('#view');navigation(k);if(g){v.innerHTML=guide(g)}else if(k==='home'){v.innerHTML=home();$('#homeSearch').oninput=e=>{let rows=sections.filter(s=>match(s.slice(1,3).join(' '),e.target.value));const q=e.target.value.trim();$('#tiles').innerHTML=rows.length?rows.map(tile).join(''):'<p class="empty">Không tìm thấy tiện ích phù hợp.</p>';const hits=q?YHSync.groups.flatMap(key=>filterList(D[key],q).map(x=>({key,x}))).slice(0,15):[];$('#homeResults').innerHTML=q?`<div class="card"><h3>Kết quả nội dung</h3>${hits.map(({key,x})=>`<p><a href="#${key==='learning'?'guide/'+esc(x.id):key}">${esc(x.title||x.name)}</a> <span class="small">· ${esc(byId(key)[1])}</span></p>`).join('')||'<p>Không tìm thấy nội dung.</p>'}</div>`:''}}else if(k==='maps'){v.innerHTML=head('maps','Chọn loại địa điểm bạn muốn tìm.')+`<div class="tiles">${['support','heritage','shopping'].map(x=>tile(byId(x))).join('')}</div>`}else if(k==='support'){supportPage(v);return}else if(['heritage','shopping'].includes(k)){v.innerHTML=mapsPage(k);drawMap(k,D[k]);$('#listSearch').oninput=e=>{chosen=0;drawMap(k,filterList(D[k],e.target.value))}}else if(k==='contact'){v.innerHTML=contact()}else if(k==='learning'){v.innerHTML=learning();const draw=q=>{$('#list').innerHTML=filterList(D.learning,q).map(x=>`<article class="card"><span class="meta">${esc(x.tag)}</span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><a class="primary" href="#guide/${esc(x.id)}">Đọc hướng dẫn →</a></article>`).join('')||'<p class="empty">Không tìm thấy học liệu.</p>'};draw('');$('#listSearch').oninput=e=>draw(e.target.value)}else if(k==='dvc'){v.innerHTML=head(k,'Truy cập hệ thống dịch vụ công quốc gia.')+ext(D.dvc,'Mở Cổng Dịch vụ công Quốc gia','primary')}else{const desc={news:'Tối đa 10 tin mới nhất từ Trang thông tin điện tử phường Yên Hòa.',business:'Thông tin và đường dẫn hỗ trợ hộ kinh doanh, doanh nghiệp.',policy:'Tra cứu thông tin và văn bản từ các nguồn chính thức.'};v.innerHTML=head(k,desc[k])+(k==='news'?newsUpdated():'')/*YH_FILES_START*/+(k==='business'?"<section id=\"yhkd\"><style>\n#yhkd{color:#153946;font:16px/1.45 system-ui;margin:18px auto 28px}#yhkd h2{font-size:22px;color:white;background:linear-gradient(100deg,#09596e,#087d71);padding:20px 16px;border-radius:18px;margin:0}\n#yhkd h3{font-size:16px;color:#075f56;margin:21px 0 9px}\n#yhkd a,#yhkd summary{font:650 16px/1.4 system-ui;color:#163c49;display:flex;align-items:center;gap:12px;padding:14px 12px;background:white;border:1px solid #dce9e9;border-radius:16px;cursor:pointer;text-decoration:none;margin-bottom:8px}\n#yhkd a:after,#yhkd summary:after{content:'↗';margin-left:auto;color:#087267;font-size:20px}\n#yhkd summary:after{content:'＋'}#yhkd details[open] summary:after{content:'−'}\n#yhkd a:hover,#yhkd summary:hover{background:#eaf8f4}\n#yhkd i{background:#e3f5ef;padding:8px;border-radius:12px;color:#066e65;display:flex}\n#yhkd small{display:block;font:400 13px/1.4 system-ui;color:#526977;margin-top:3px}\n#yhkd p{margin:10px 14px 18px}#yhkd summary::-webkit-details-marker{display:none}\n#yhkd button{cursor:pointer;border:none;font:600 16px/1.4 system-ui;color:#075e59;background:#e3f5ef;padding:13px;border-radius:14px;text-align:left;margin:0}\n#yhkd .wide{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}\n#yhkd dialog{box-sizing:border-box;position:fixed;inset:0;width:min(540px,100%);max-width:100%;max-height:95dvh;margin:auto;border:0;border-radius:22px;background:#f2f7f8;padding:16px;color:#163c49;overflow:auto;overscroll-behavior:contain}\n#yhkd dialog::backdrop{background:#0a303bc4}\n#yhkd dialog h2{font-size:20px;margin:12px 0}\n#yhkd .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}\n#yhkd .grid a{display:block;margin:0;padding:13px;font-size:15px}\n#yhkd .grid a:after{display:none}#yhkd .grid span{display:block;font-size:23px;margin-bottom:5px}\n#yhkd input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #a9c6c8;border-radius:12px;font:16px system-ui;margin:6px 0 14px}\n#yhkd ol{padding-left:30px}#yhkd li{margin-bottom:9px;padding-right:10px}\n#yhkd .info{font-size:14px;color:#496572;margin:10px 0}\n#yhkd details{margin-bottom:10px}#yhkd summary{list-style:none}\n#yhkd .files{background:#e6f6f1;border-color:#bee1d6}\n@media(max-width:550px){#yhkd dialog{height:100dvh;max-height:100dvh;border-radius:0}}\n#yhkd .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 14px}#yhkd .quick>button{display:flex;align-items:center;flex-direction:column;gap:9px;text-align:center;background:#e1f4ef;padding:15px 3px;font-size:14px}#yhkd .quick>button:nth-of-type(2){background:#e5edfd;color:#245493}#yhkd .quick>button:nth-of-type(3){background:#fff0d9;color:#854814}#yhkd .quick svg{width:29px;height:29px}#yhkd textarea{width:100%;box-sizing:border-box;border:1px solid #afcbcd;border-radius:12px;padding:12px;font:16px system-ui;margin:8px 0}#yhkd canvas{width:100%;margin-top:12px;border-radius:12px}#yhkd output{display:block;padding:12px 0;color:#965009}#yhkd button.save{background:#056e62;color:white}#yhkd .actions27{display:flex;flex-wrap:wrap;gap:8px}#yhkd button:hover{filter:brightness(.95)}#yhkd .quick dialog{text-align:left}</style><h2>Hôm nay bạn cần hỗ trợ gì?</h2><h3>Đăng ký và thuế</h3><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://dichvucong.gov.vn/tim-kiem-thu-tuc-hanh-chinh?formalityId=019d2bfb-d76d-737f-81b9-69258b07240b&amp;province=019bad30-cd82-76ed-b1cc-14070f806e01&amp;ministry=&amp;ward=019bad30-cd82-76ed-b1cc-4feb3f687c30&amp;searchType=PROVINCE&amp;commune=WARD&amp;provinceCode=01&amp;wardCode=00175\"><i><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 10l2-7h14l2 7H3zm2 0v11h14V10m-9 11v-7h4v7\"/></svg></i><span>Đăng ký thành lập hộ kinh doanh<small>UBND phường Yên Hòa · Cổng Dịch vụ công Quốc gia</small></span></a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://dangkykinhdoanh.gov.vn/vn/Pages/Huongdandangkydoanhnghiep.aspx\"><i><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 21V3h12v18M16 9h4v12H2M8 7h4M8 11h4M8 15h4\"/></svg></i><span>Chuyển hộ kinh doanh thành doanh nghiệp<small>Tra hồ sơ theo loại hình doanh nghiệp</small></span></a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://dichvucong.gdt.gov.vn/\"><i><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 9l9-6 9 6H3zm3 3v6m6-6v6m6-6v6M3 21h18\"/></svg></i><span>Kê khai và nộp thuế<small>Dịch vụ công Thuế</small></span></a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://hoadondientu.gdt.gov.vn/\"><i><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 3h14v18l-4-2-3 2-3-2-4 2zM9 8h6m-6 5h4\"/></svg></i><span>Tra cứu hóa đơn điện tử<small>Cổng hóa đơn điện tử của Cục Thuế</small></span></a><h3>Kinh doanh trên môi trường số</h3><div class=\"quick\"><button type=\"button\" onclick=\"this.nextElementSibling.showModal()\"><svg viewBox=\"0 0 24 24\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.7\" stroke-linejoin=\"round\"><path d=\"M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM13 13h4v4h4v4m-8 0v-4m8-4v1\"/></svg>Tạo mã QR</button><dialog aria-label=\"Tạo mã QR\" data-mode=\"qr\" oninput=\"this.querySelector('canvas').hidden=true;this.querySelector('output').textContent=''\"><button onclick=\"this.closest('dialog').close()\">← Quay lại</button><h2>Tạo mã QR</h2><p class=\"info\">Dán liên kết thực đơn, gian hàng hoặc vị trí Google Maps. Kiểm tra quyền xem trước khi in.</p><label>Tên cơ sở<input autocomplete=\"off\" name=\"name\" maxlength=\"480\" placeholder=\"Nhập tên cửa hàng\"></label><label>Liên kết công khai<input autocomplete=\"off\" name=\"url\" maxlength=\"480\" placeholder=\"https://…\"></label><div class=\"actions27\"><button onclick=\"window.yhMake(this)\">Xem trước</button><button class=\"save\" onclick=\"window.yhMake(this,true)\">Lưu ảnh PNG</button></div><output role=\"status\"></output><canvas hidden></canvas><p class=\"info\">Thông tin chỉ được xử lý trên thiết bị. Ảnh không tự đăng lên ứng dụng.</p></dialog><button type=\"button\" onclick=\"this.nextElementSibling.showModal()\"><svg viewBox=\"0 0 24 24\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.7\" stroke-linejoin=\"round\"><path d=\"M2 5h20v14H2zM5 15q3-5 6 0m-1-5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M14 10h5m-5 4h4\"/></svg>Danh thiếp</button><dialog aria-label=\"Danh thiếp\" data-mode=\"card\" oninput=\"this.querySelector('canvas').hidden=true;this.querySelector('output').textContent=''\"><button onclick=\"this.closest('dialog').close()\">← Quay lại</button><h2>Danh thiếp</h2><p class=\"info\">Chỉ nhập thông tin bạn muốn chia sẻ với khách hàng.</p><label>Tên cơ sở<input autocomplete=\"off\" name=\"name\" maxlength=\"480\" placeholder=\"Nhập tên cửa hàng\"></label><label>Sản phẩm, dịch vụ<input autocomplete=\"off\" name=\"service\" maxlength=\"480\" placeholder=\"Ví dụ: May đo\"></label><label>Điện thoại kinh doanh<input autocomplete=\"off\" name=\"phone\" maxlength=\"480\" placeholder=\"Số liên hệ công khai\"></label><label>Địa chỉ<input autocomplete=\"off\" name=\"address\" maxlength=\"480\" placeholder=\"Tên phố, phường\"></label><label>Giờ mở cửa<input autocomplete=\"off\" name=\"hours\" maxlength=\"480\" placeholder=\"Ví dụ: 8h – 20h\"></label><div class=\"actions27\"><button onclick=\"window.yhMake(this)\">Xem trước</button><button class=\"save\" onclick=\"window.yhMake(this,true)\">Lưu ảnh PNG</button></div><output role=\"status\"></output><canvas hidden></canvas><p class=\"info\">Thông tin chỉ được xử lý trên thiết bị. Ảnh không tự đăng lên ứng dụng.</p></dialog><button type=\"button\" onclick=\"this.nextElementSibling.showModal()\"><svg viewBox=\"0 0 24 24\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.7\" stroke-linejoin=\"round\"><path d=\"M5 3h14v18H5zM8 8h8M8 12h8M8 16h5\"/></svg>Bảng giá</button><dialog aria-label=\"Bảng giá\" data-mode=\"price\" oninput=\"this.querySelector('canvas').hidden=true;this.querySelector('output').textContent=''\"><button onclick=\"this.closest('dialog').close()\">← Quay lại</button><h2>Bảng giá</h2><p class=\"info\">Dùng dấu | để ngăn tên và giá. Có thể nhập tối đa 12 dòng.</p><label>Tên cơ sở<input autocomplete=\"off\" name=\"name\" maxlength=\"480\" placeholder=\"Nhập tên cửa hàng\"></label><label>Mỗi dòng một món hoặc dịch vụ<textarea name=\"prices\" rows=\"5\" placeholder=\"Cà phê | 25.000 đ&#10;Trà sen | 30.000 đ\"></textarea></label><div class=\"actions27\"><button onclick=\"window.yhMake(this)\">Xem trước</button><button class=\"save\" onclick=\"window.yhMake(this,true)\">Lưu ảnh PNG</button></div><output role=\"status\"></output><canvas hidden></canvas><p class=\"info\">Thông tin chỉ được xử lý trên thiết bị. Ảnh không tự đăng lên ứng dụng.</p></dialog></div><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://support.google.com/business/answer/2911778?hl=vi\"><i><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 22S4 15 4 10a8 8 0 1 1 16 0c0 5-8 12-8 12ZM15 10a3 3 0 1 0-6 0 3 3 0 1 0 6 0\"/></svg></i><span>Đưa cửa hàng lên Google Maps<small>Thêm địa điểm hoặc nhận quyền quản lý</small></span></a><details><summary>Hướng dẫn mở gian hàng trực tuyến trên sàn thương mại điện tử</summary>\n<ol><li><strong>Chọn sàn.</strong> Mở trang dành cho nhà bán hàng bên dưới. Chọn đăng ký và xác thực số điện thoại hoặc email của bạn.</li>\n<li><strong>Chọn loại người bán.</strong> Chọn cá nhân, hộ kinh doanh hoặc doanh nghiệp theo lựa chọn của sàn và tư cách thực tế. Đọc điều kiện, phí và quy định về mặt hàng.</li>\n<li><strong>Xác minh thông tin.</strong> Chuẩn bị giấy tờ theo yêu cầu trên sàn. Chỉ tải lên trang chính thức của sàn. Không gửi giấy tờ hay mã OTP qua tin nhắn cho người hỗ trợ.</li>\n<li><strong>Thiết lập gian hàng.</strong> Điền tên, địa chỉ lấy và trả hàng, tài khoản nhận tiền. Gửi xét duyệt theo hướng dẫn.</li>\n<li><strong>Đăng sản phẩm đầu tiên.</strong> Chọn ngành hàng, thêm ảnh thật, nguồn gốc, giá, tồn kho và thông tin vận chuyển. Kiểm tra giấy tờ riêng của ngành hàng trước khi đăng.</li>\n<li><strong>Kiểm tra gian hàng.</strong> Khi được duyệt, xem thử như người mua và kiểm tra giá, phí giao hàng, chính sách đổi trả.</li></ol>\n<p class=\"info\">Hai sàn tham khảo. Thứ tự thao tác có thể khác nhau.</p>\n<a href=\"https://sellercenter.lazada.vn/\" target=\"_blank\" rel=\"noopener noreferrer\">Lazada • Trung tâm bán hàng</a>\n<a href=\"https://seller-vn.tiktok.com/account/register?channel=global_portal\" target=\"_blank\" rel=\"noopener noreferrer\">TikTok Shop • Đăng ký bán hàng</a></details>\n<h3>Chương trình hỗ trợ</h3><details><summary>Tài liệu chương trình, chính sách hỗ trợ</summary><p>Chưa có thư mục tài liệu công khai. Bạn có thể xem thông tin trên cổng hỗ trợ Hà Nội bên dưới.</p></details><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.hotrodoanhnghiep.hanoi.gov.vn/\"><i><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 9l10-6 10 6-10 6zM6 12v6q6 4 12 0v-6M22 9v8\"/></svg></i><span>Tìm lớp tập huấn và chính sách hỗ trợ<small>Cổng hỗ trợ doanh nghiệp Hà Nội</small></span></a><h3>Khám phá địa phương</h3>\n<button type=\"button\" class=\"wide\" onclick=\"this.nextElementSibling.showModal()\"><span>Tìm cơ sở kinh doanh dịch vụ<small>Chọn loại hình và tuyến phố</small></span>→</button>\n<dialog aria-labelledby=\"yhfind\"><button type=\"button\" onclick=\"this.closest('dialog').close()\">← Quay lại</button>\n<h2 id=\"yhfind\">Tìm cơ sở kinh doanh dịch vụ</h2>\n<label>Tên phố (không bắt buộc)<input type=\"search\" maxlength=\"90\" placeholder=\"Ví dụ: Trung Kính\" oninput=\"for(const a of this.closest('dialog').querySelectorAll('a'))a.href='https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent([a.dataset.q,this.value.trim(),'phường Yên Hòa','Hà Nội'].filter(Boolean).join(', '))\"></label>\n<div class=\"grid\"><a target=\"_blank\" rel=\"noopener noreferrer\" data-q=\"Nhà hàng quán ăn\" href=\"https://www.google.com/maps/search/?api=1&amp;query=Nh%C3%A0%20h%C3%A0ng%20qu%C3%A1n%20%C4%83n%2C%20ph%C6%B0%E1%BB%9Dng%20Y%C3%AAn%20H%C3%B2a%2C%20H%C3%A0%20N%E1%BB%99i\"><span aria-hidden=\"true\">🍜</span>Ăn uống</a><a target=\"_blank\" rel=\"noopener noreferrer\" data-q=\"Quán cà phê\" href=\"https://www.google.com/maps/search/?api=1&amp;query=Qu%C3%A1n%20c%C3%A0%20ph%C3%AA%2C%20ph%C6%B0%E1%BB%9Dng%20Y%C3%AAn%20H%C3%B2a%2C%20H%C3%A0%20N%E1%BB%99i\"><span aria-hidden=\"true\">☕</span>Cà phê, đồ uống</a><a target=\"_blank\" rel=\"noopener noreferrer\" data-q=\"Địa điểm vui chơi giải trí\" href=\"https://www.google.com/maps/search/?api=1&amp;query=%C4%90%E1%BB%8Ba%20%C4%91i%E1%BB%83m%20vui%20ch%C6%A1i%20gi%E1%BA%A3i%20tr%C3%AD%2C%20ph%C6%B0%E1%BB%9Dng%20Y%C3%AAn%20H%C3%B2a%2C%20H%C3%A0%20N%E1%BB%99i\"><span aria-hidden=\"true\">🎬</span>Giải trí</a><a target=\"_blank\" rel=\"noopener noreferrer\" data-q=\"Cửa hàng mua sắm\" href=\"https://www.google.com/maps/search/?api=1&amp;query=C%E1%BB%ADa%20h%C3%A0ng%20mua%20s%E1%BA%AFm%2C%20ph%C6%B0%E1%BB%9Dng%20Y%C3%AAn%20H%C3%B2a%2C%20H%C3%A0%20N%E1%BB%99i\"><span aria-hidden=\"true\">🛍️</span>Mua sắm</a><a target=\"_blank\" rel=\"noopener noreferrer\" data-q=\"Nhà thuốc\" href=\"https://www.google.com/maps/search/?api=1&amp;query=Nh%C3%A0%20thu%E1%BB%91c%2C%20ph%C6%B0%E1%BB%9Dng%20Y%C3%AAn%20H%C3%B2a%2C%20H%C3%A0%20N%E1%BB%99i\"><span aria-hidden=\"true\">💊</span>Nhà thuốc</a><a target=\"_blank\" rel=\"noopener noreferrer\" data-q=\"Phòng khám\" href=\"https://www.google.com/maps/search/?api=1&amp;query=Ph%C3%B2ng%20kh%C3%A1m%2C%20ph%C6%B0%E1%BB%9Dng%20Y%C3%AAn%20H%C3%B2a%2C%20H%C3%A0%20N%E1%BB%99i\"><span aria-hidden=\"true\">🏥</span>Phòng khám</a><a target=\"_blank\" rel=\"noopener noreferrer\" data-q=\"Salon tóc và spa\" href=\"https://www.google.com/maps/search/?api=1&amp;query=Salon%20t%C3%B3c%20v%C3%A0%20spa%2C%20ph%C6%B0%E1%BB%9Dng%20Y%C3%AAn%20H%C3%B2a%2C%20H%C3%A0%20N%E1%BB%99i\"><span aria-hidden=\"true\">✂️</span>Làm đẹp</a><a target=\"_blank\" rel=\"noopener noreferrer\" data-q=\"Phòng tập thể thao\" href=\"https://www.google.com/maps/search/?api=1&amp;query=Ph%C3%B2ng%20t%E1%BA%ADp%20th%E1%BB%83%20thao%2C%20ph%C6%B0%E1%BB%9Dng%20Y%C3%AAn%20H%C3%B2a%2C%20H%C3%A0%20N%E1%BB%99i\"><span aria-hidden=\"true\">🏋️</span>Thể thao</a><a target=\"_blank\" rel=\"noopener noreferrer\" data-q=\"Dịch vụ sửa chữa\" href=\"https://www.google.com/maps/search/?api=1&amp;query=D%E1%BB%8Bch%20v%E1%BB%A5%20s%E1%BB%ADa%20ch%E1%BB%AFa%2C%20ph%C6%B0%E1%BB%9Dng%20Y%C3%AAn%20H%C3%B2a%2C%20H%C3%A0%20N%E1%BB%99i\"><span aria-hidden=\"true\">🔧</span>Sửa chữa</a><a target=\"_blank\" rel=\"noopener noreferrer\" data-q=\"In ấn photocopy\" href=\"https://www.google.com/maps/search/?api=1&amp;query=In%20%E1%BA%A5n%20photocopy%2C%20ph%C6%B0%E1%BB%9Dng%20Y%C3%AAn%20H%C3%B2a%2C%20H%C3%A0%20N%E1%BB%99i\"><span aria-hidden=\"true\">🖨️</span>In ấn</a><a target=\"_blank\" rel=\"noopener noreferrer\" data-q=\"Khách sạn\" href=\"https://www.google.com/maps/search/?api=1&amp;query=Kh%C3%A1ch%20s%E1%BA%A1n%2C%20ph%C6%B0%E1%BB%9Dng%20Y%C3%AAn%20H%C3%B2a%2C%20H%C3%A0%20N%E1%BB%99i\"><span aria-hidden=\"true\">🏨</span>Lưu trú</a><a target=\"_blank\" rel=\"noopener noreferrer\" data-q=\"Giặt là\" href=\"https://www.google.com/maps/search/?api=1&amp;query=Gi%E1%BA%B7t%20l%C3%A0%2C%20ph%C6%B0%E1%BB%9Dng%20Y%C3%AAn%20H%C3%B2a%2C%20H%C3%A0%20N%E1%BB%99i\"><span aria-hidden=\"true\">🧺</span>Giặt là</a></div><p class=\"info\">Chọn một loại hình để mở Google Maps. Kết quả có thể gồm địa điểm ngoài phường.</p></dialog></section>" : '')/*YH_FILES_END*/+searchBox('listSearch','Tìm nội dung…')+`<div id="list" class="${k==='news'?'news-feed':''}"></div>`+ (k==='news'?`<div class="card">${ext(D.portal,'Xem tin mới nhất','primary')}</div>`:'');const draw=q=>{const rows=filterList(D[k],q);$('#list').innerHTML=k==='news'?newsFeed(rows,!q.trim()):rows.map(card).join('')||'<p class="empty">Không tìm thấy nội dung.</p>'};draw('');$('#listSearch').oninput=e=>draw(e.target.value)}window.scrollTo(0,0)}
 window.addEventListener('hashchange',render);render();let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});$('#install').onclick=async()=>{if(installPrompt){const p=installPrompt;installPrompt=null;await p.prompt()}else if($('#installDialog').showModal){$('#installDialog').showModal()}else{alert('Mở menu trình duyệt → Thêm vào màn hình chính.')}};window.addEventListener('appinstalled',()=>{$('#install').hidden=true});if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#install').hidden=true;function network(){$('#offline').hidden=navigator.onLine}window.addEventListener('online',network);window.addEventListener('offline',network);network();if('serviceWorker'in navigator&&['https:','http:'].includes(location.protocol))navigator.serviceWorker.register('./sw.js').catch(console.warn);
 
 // Cập nhật nguồn công khai và dùng bản tải thành công gần nhất nếu mất mạng.
@@ -261,3 +261,1517 @@ $('#refreshData').onclick=refreshContent;const saved=cfg.csvUrl&&YHSync.readCach
  window.addEventListener('pageshow',e=>{if(e.persisted)update()});
  update();
 })();
+/*YH27_LOCAL*/
+;(()=>{if(window.yhMake)return;
+const factories={'./QR8bitByte':function(module,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},'./QRBitBuffer':function(module,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},'./QRErrorCorrectLevel':function(module,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},'./QRMaskPattern':function(module,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},'./QRMath':function(module,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},'./QRMode':function(module,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},'./QRPolynomial':function(module,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},'./QRRSBlock':function(module,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+},'./QRUtil':function(module,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},'./index':function(module,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}};
+const cache={};
+function require(k){if(!cache[k]){const m={exports:{}};cache[k]=m;factories[k](m,require)}return cache[k].exports}
+const QR=require('./index');
+window.yhMake=(el,save=false)=>{
+const root=el.closest('dialog'),get=k=>root.querySelector('[name="'+k+'"]').value.trim(),mode=root.dataset.mode,canvas=root.querySelector('canvas'),note=root.querySelector('output'),ctx=canvas.getContext('2d');
+note.textContent='';canvas.hidden=true;
+try{
+let name=get('name'),lines=[],qr;
+if(!name)throw Error('Nhập tên cơ sở trước khi tạo ảnh.');
+if(mode==='qr'){
+let link=get('url');if(!/^https:\/\//i.test(link))throw Error('Dán liên kết bắt đầu bằng https://');
+let url=new URL(link);if(url.username||url.password||url.href.length>450||/[^\x21-\x7e]/.test(url.href))throw Error('Hãy dùng đường dẫn công khai ngắn hơn, tối đa 450 ký tự.');
+qr=new QR(-1,0);qr.addData(url.href);qr.make();lines=[url.hostname];
+}else if(mode==='card'){
+lines=['service','phone','address','hours'].map(get).filter(Boolean);if(!lines.length)throw Error('Hãy nhập thêm thông tin liên hệ hoặc dịch vụ.');
+}else{
+lines=get('prices').split(/\n/).map(x=>x.trim()).filter(Boolean);
+if(!lines.length||lines.length>12||lines.some(x=>x.split('|').length!==2||x.split('|').some(y=>!y.trim())))throw Error('Nhập từ 1 đến 12 dòng theo mẫu Cà phê | 25.000 đ');
+}
+canvas.width=1080;canvas.height=qr?1210:Math.max(620,350+lines.length*88);
+const w=1080,h=canvas.height;
+ctx.fillStyle='#f3faf7';ctx.fillRect(0,0,w,h);ctx.fillStyle='#075965';ctx.fillRect(0,0,w,230);
+function line(txt,x,y,max,size,color,align='left'){ctx.font='bold '+size+'px Arial';while(ctx.measureText(txt).width>max&&size>28)ctx.font='bold '+(--size)+'px Arial';if(ctx.measureText(txt).width>max)throw Error('Dòng quá dài. Hãy viết ngắn hơn để ảnh dễ đọc.');ctx.textAlign=align;ctx.fillStyle=color;ctx.fillText(txt,x,y)}
+line({qr:'QUÉT MÃ ĐỂ XEM',card:'THÔNG TIN LIÊN HỆ',price:'BẢNG GIÁ'}[mode],60,78,950,32,'#abe9cd');line(name,60,171,960,64,'white');
+if(qr){
+let n=qr.getModuleCount(),unit=Math.floor(840/(n+8)),start=Math.floor((1080-unit*n)/2);
+ctx.fillStyle='white';ctx.fillRect(120,262,840,840);ctx.fillStyle='#071e27';
+for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(qr.isDark(i,j))ctx.fillRect(start+j*unit,start+142+i*unit,unit,unit);
+line(lines[0],540,1160,940,36,'#065a59','center');
+}else lines.forEach((l,i)=>{let [a,b]=l.split('|'),y=326+i*88;line(mode==='price'?a.trim():l,60,y,mode==='price'?615:960,43,'#163b48');if(mode==='price')line(b.trim(),1020,y,315,42,'#087662','right');ctx.fillStyle='#d2e4e0';ctx.fillRect(60,y+30,960,2)});
+canvas.hidden=false;note.textContent=qr?'Hãy dùng điện thoại khác quét thử trước khi in.':'Kiểm tra lại nội dung trước khi chia sẻ.';
+if(save){let a=document.createElement('a');a.href=canvas.toDataURL();a.download={qr:'Ma_QR',price:'Bang_gia',card:'Danh_thiep'}[mode]+'.png';a.click()}
+}catch(e){note.textContent=e instanceof TypeError?'Vui lòng kiểm tra lại đường dẫn.':e.message}
+}
+})();
+
+/* QRCode bundled from qrcode-terminal.
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+==============================================================
+This product also include the following software:
+==============================================================
+
+ QRCode for JavaScript
+
+ Copyright (c) 2009 Kazuhiko Arase
+
+ URL: http://www.d-project.com/
+
+ Licensed under the MIT license:
+   http://www.opensource.org/licenses/mit-license.php
+
+ The word "QR Code" is registered trademark of 
+ DENSO WAVE INCORPORATED
+   http://www.denso-wave.com/qrcode/faqpatent-e.html
+
+Located in ./vendor/QRCode
+- project has been modified to work in Node and some refactoring was done for code cleanup
+
+*/
+/* Copyright (c) 2009 Kazuhiko Arase
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. */
+/*YH27_LOCAL*/
