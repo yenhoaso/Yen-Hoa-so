@@ -5,7 +5,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const icons={health:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',bvt:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/>',parks:'<path d="M12 2 5 11h3l-5 6h18l-5-6h3L12 2ZM12 17v5M8 22h8"/>',schools:'<path d="M2 9l10-6 10 6-10 6zM6 12v6q6 4 12 0v-6M22 9v8"/>',home:'<path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/>',news:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h8M8 18h5"/>',dvc:'<path d="m3 9 9-6 9 6H3zm2 2v8m5-8v8m4-8v8m5-8v8M3 21h18"/>',support:'<path d="M4 13v-2a8 8 0 0 1 16 0v2M4 12h2v6H4a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2zm16 0h-2v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2zM18 18c0 3-4 3-6 3"/>',learning:'<path d="M12 5c-3-2-7-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-2-1-6-1-9 1zm0 0v15M6 8h3m-3 4h3m6-4h3m-3 4h3"/>',business:'<path d="M3 10h18l-2-6H5zm1 0v10h16V10M8 20v-6h5v6M16 14h2"/>',policy:'<path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8m-8 4h8"/>',heritage:'<path d="m2 9 10-6 10 6H2zm3 2v8m5-8v8m4-8v8m5-8v8M3 21h18"/>',shopping:'<path d="M4 8h16l1 13H3zM8 9V6a4 4 0 0 1 8 0v3"/>',contact:'<path d="M8 3H5a2 2 0 0 0-2 2c0 9 7 16 16 16a2 2 0 0 0 2-2v-3l-5-2-2 3a14 14 0 0 1-7-7l3-2z"/>',map:'<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>'};
 const I=k=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[k]||icons.policy}</svg>`;
 const sections=[['news','Tin tức','Thông tin địa phương','#166a99','#e5f3fb'],['dvc','Dịch vụ công','Cổng quốc gia','#0a7866','#e1f5ee'],['support','Điểm hỗ trợ số','Địa điểm và lịch trực','#a25b0c','#fff1d9'],['learning','Học liệu số','Kỹ năng số','#6850a2','#f0eafa'],['business','Hỗ trợ hộ kinh doanh – doanh nghiệp','Thông tin và hướng dẫn','#086b73','#e1f5f5'],['policy','Văn bản – Chính sách','Tra cứu văn bản','#345ca3','#e9effc'],['heritage','Di tích Lịch sử - Văn hóa','Khám phá di sản','#a24c38','#fcece6'],['shopping','Siêu thị - Trung tâm thương mại','Bản đồ mua sắm','#a04475','#faeaf2'],['schools','Trường học','Tra cứu theo cấp học','#086b73','#e1f5f5'],['bvt','Bưu chính - Viễn thông','Bưu cục, nhà mạng và thiết bị','#1d5790','#e9f3ff'],['parks','Công viên - Vườn hoa','Không gian xanh','#236b46','#e2f5e7'],['health','Cơ sở y tế','Trạm y tế, phòng khám','#b43050','#fff0f3'],['contact','Liên hệ','Đầu mối chính thức','#367849','#e8f4e9']];
-sections.push(['local','Tiện ích Yên Hòa','Trường học, y tế, di tích, mua sắm','#086b73','#e1f5ee']);const byId=k=>sections.find(x=>x[0]===k);const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
+sections.push(['local','Yên Hòa quanh bạn','Tìm theo phố, địa điểm, dịch vụ','#086b73','#e1f5ee']);const byId=k=>sections.find(x=>x[0]===k);const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
 const match=(s,q)=>norm(s).includes(norm(q.trim()));
 function safeURL(v){try{const u=new URL(v);return u.protocol==='https:'?u.href:''}catch{return ''}}
 function ext(url,label='Xem tại nguồn',cls='secondary'){const u=safeURL(url);return u?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`:''}
@@ -21,7 +21,7 @@ function newsFeed(items,feature=true){return items.map((x,i)=>newsCard(x,feature
 function newsUpdated(){const at=D.news.map(x=>x.syncedAt||'').filter(Boolean).sort().pop();return at?`<p class="news-updated">Lấy tin từ website: ${esc(new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',dateStyle:'short',timeStyle:'short',hour12:false}).format(new Date(at)))}</p>`:''}
 // A broken source image never blocks the title or link.
 document.addEventListener('error',e=>{const img=e.target;if(img&&img.matches&&img.matches('.news-media img')){img.closest('.news-card')?.classList.remove('has-image');img.closest('.news-media')?.remove()}},true);
-function head(k,desc){if(['health','bvt','parks','schools','shopping','heritage'].includes(k))return '<div class="yhReturnBar"><a href="#local">← Tiện ích Yên Hòa</a><a href="#home">⌂ Trang chủ</a></div><div class="pagehead"><h1>'+esc(byId(k)[1])+'</h1>'+(desc?'<p>'+esc(desc)+'</p>':'')+'</div>';if(k==='business')return '<div class="pagehead"><a class="back" href="#home">← Trang chủ</a><h1>Hỗ trợ hộ kinh doanh, doanh nghiệp nhỏ và vừa</h1></div>';return `<div class="pagehead"><a class="back" href="#home">← Trang chủ</a><h1>${esc(byId(k)?.[1]||'Bản đồ địa phương')}</h1><p>${esc(desc)}</p></div>`}
+function head(k,desc){if(['health','bvt','parks','schools','shopping','heritage'].includes(k))return '<div class="yhReturnBar"><a href="#local">← Yên Hòa quanh bạn</a><a href="#home">⌂ Trang chủ</a></div><div class="pagehead"><h1>'+esc(byId(k)[1])+'</h1>'+(desc?'<p>'+esc(desc)+'</p>':'')+'</div>';if(k==='business')return '<div class="pagehead"><a class="back" href="#home">← Trang chủ</a><h1>Hỗ trợ hộ kinh doanh, doanh nghiệp nhỏ và vừa</h1></div>';return `<div class="pagehead"><a class="back" href="#home">← Trang chủ</a><h1>${esc(byId(k)?.[1]||'Bản đồ địa phương')}</h1><p>${esc(desc)}</p></div>`}
 function filterList(data,q){return data.filter(x=>match(Object.values(x).filter(v=>typeof v==='string').join(' '),q))}
 function yhClinicList(v,data){
 v.innerHTML=mapsPage('health');
@@ -190,12 +190,13 @@ function supportPage(view){
 
 function mapsPage(k){const descriptions={health:'Danh bạ tham khảo từ danh sách bàn giao năm 2025 và tài liệu Sở Y tế. Vui lòng kiểm tra địa chỉ và lịch khám trước khi đến.',bvt:'Tìm theo tên hoặc địa chỉ. Hãy hỏi trước về dịch vụ cần làm, đặc biệt khi cấp lại SIM.',parks:'Tìm công viên và vườn hoa theo tên hoặc địa chỉ. Danh sách đang được bổ sung.',schools:'Tra cứu theo tên trường, tên cũ hoặc địa chỉ.',heritage:'Khám phá các di tích và không gian văn hóa trên địa bàn.',shopping:'Tra cứu địa điểm mua sắm, trung tâm thương mại và siêu thị.'};return head(k,descriptions[k])+(k==='heritage'?"<details class=\"yh-history\"><summary>Lịch sử &amp; Văn hóa phường Yên Hòa</summary><style>details.yh-history{margin:0 0 14px;border:1px solid #d6e6e6;border-radius:13px;background:white;color:#193e48;font:16px/1.6 system-ui}details.yh-history summary{cursor:pointer;padding:12px 13px;font-weight:650;font-size:15px;color:#086b63}details.yh-history p{margin:0;padding:0 15px 10px;color:#244451}details.yh-history a{display:block;padding:5px 15px 14px;font-weight:600;color:#07675f;text-decoration:underline}</style><p>Phường Yên Hòa là vùng đất có lịch sử hình thành lâu đời, gắn liền với quá trình phát triển của Thăng Long – Hà Nội. Trước đây, Yên Hòa vốn là khu vực làng xóm ven đô, nổi tiếng với truyền thống cần cù lao động, tinh thần đoàn kết và hiếu học.</p><p>Trải qua nhiều giai đoạn lịch sử, phường vẫn gìn giữ được những giá trị văn hóa truyền thống thông qua các di tích, đình, chùa và lễ hội dân gian mang đậm bản sắc địa phương. Ngày nay, giữa nhịp sống đô thị hiện đại, Yên Hòa vẫn là nơi giao thoa hài hòa giữa quá khứ và hiện tại, thể hiện rõ nét văn hóa Hà Nội thanh lịch, nghĩa tình.</p><a href=\"https://ditichyenhoa.hanoi.gov.vn/\" target=\"_blank\" rel=\"noopener noreferrer\">Tìm hiểu thêm về di tích Yên Hòa ↗</a></details>":'')+searchBox('listSearch','Tìm địa điểm…')+`<div id="mapArea"></div><div class="section-head"><h2>Danh sách địa điểm</h2><span class="small" id="count"></span></div><div id="list" class="location-grid"></div>`}
 function drawMap(k,rows){if(!rows.length){const my=safeURL(D.maps[k]);$('#mapArea').innerHTML=my&&/^https:\/\/www\.google\.com\/maps\/d\/embed\?/.test(my)?`<div class="card"><iframe class="mapframe" title="Bản đồ tổng hợp" src="${esc(my)}" loading="lazy"></iframe>${ext(my,'Mở bản đồ')}</div>`:'';$('#list').innerHTML='<p class="empty">Không tìm thấy địa điểm.</p>';$('#count').textContent='0 địa điểm';return}if(chosen>=rows.length)chosen=0;const x=rows[chosen];let my=safeURL(D.maps[k]);if(my&&!/^https:\/\/www\.google\.com\/maps\/d\/embed\?/.test(my))my='';$('#mapArea').innerHTML=`<section class="card"><span class="meta">${my?'BẢN ĐỒ TỔNG HỢP':'ĐỊA ĐIỂM ĐANG CHỌN'}</span><h3>${esc(my?byId(k)[1]:x.name)}</h3><iframe class="mapframe" title="${esc(my?'Bản đồ tổng hợp':x.name)}" src="${esc(my||mapEmbed(x))}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><p class="small">${my?'Bản đồ do quản trị viên cập nhật.':'Chọn một địa điểm bên dưới để xem ghim vị trí. Bản đồ tìm kiếm theo tên và địa chỉ; đối chiếu thực tế trước khi đi.'}</p>${my?ext(my,'Mở bản đồ tổng hợp','primary'):ext(mapSearch(x),'Mở Google Maps','primary')} ${ext(mapDir(x),'Chỉ đường')}</section>`;$('#count').textContent=rows.length+' địa điểm';$('#list').innerHTML=rows.map((r,i)=>`<article class="card ${i===chosen?'selected':''}"><h3>${esc(r.name)}</h3><p>${esc(r.address)}</p><p class="small">${esc(r.description)}</p><div class="actions"><button type="button" class="secondary" data-pick="${i}" aria-pressed="${i===chosen}">Xem trên bản đồ</button>${ext(mapDir(r),'Chỉ đường')}${ext(r.source,'Nguồn')}</div></article>`).join('');$('#list').querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{chosen=Number(b.dataset.pick);drawMap(k,rows);$('#mapArea').scrollIntoView({block:'start',behavior:'smooth'})})}
-function learning(){return head('learning','')+"<section id=\"yhstudy\"><style>\n#yhstudy{font:16px/1.5 system-ui;color:#14384a;margin:15px auto 28px}#yhstudy *{box-sizing:border-box}#yhstudy .top{background:linear-gradient(120deg,#095b72,#087b70);color:white;padding:20px;border-radius:20px}#yhstudy .top strong{font-size:23px;display:block;color:white}#yhstudy .tabs,#yhstudy .res{display:flex;gap:7px;margin:13px 0;flex-wrap:wrap}#yhstudy button,#yhstudy .res a{background:#e2efef;color:#155668;flex:1;border:0;border-radius:13px;cursor:pointer;padding:13px 6px;text-align:center;font:650 15px/1.4 system-ui}#yhstudy button[aria-pressed=true]{background:#066d63;color:white}#yhstudy small{display:block;font-size:13px;font-weight:400;margin-top:4px}#yhstudy [hidden]{display:none!important}#yhstudy input{width:100%;background:white;border:1px solid #b3cfcf;border-radius:13px;padding:14px;font:16px system-ui;margin:6px 0;color:#14384a}#yhstudy details{background:white;border:1px solid #dae8eb;border-radius:15px;margin:9px 0}#yhstudy summary{padding:15px;cursor:pointer;font-weight:650;color:#08675f}#yhstudy a{text-decoration:none}#yhstudy .lesson{display:block;padding:13px 14px;border-top:1px solid #e0eeee;color:#193849;font-weight:600}#yhstudy .lesson small{color:#087068}#yhstudy .lesson:hover{background:#edfaf8}#yhstudy p{font-size:14px;color:#4f6572;margin:10px 0}#yhstudy .res a{font-size:14px;flex-basis:27%}#yhstudy .tabs button{min-width:125px}#yhstudy footer{font-size:13px;color:#506575;padding:10px 0}</style>\n<div class=\"top\">HÀ NỘI　 /　 HỌC LIỆU SỐ<strong>Bạn muốn học gì?</strong>Chọn đối tượng rồi mở một chuyên đề.</div><div class=\"tabs\"><button type=\"button\" value=\"0\" aria-pressed=\"true\" onclick=\"const r=this.closest('section');r.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===this));r.querySelectorAll('article').forEach(a=>a.hidden=a.dataset.id!==this.value);const t=r.querySelector('input');t.value='';t.dispatchEvent(new Event('input'))\">Công dân<small>7 nhóm · 26 chuyên đề</small></button><button type=\"button\" value=\"1\" aria-pressed=\"false\" onclick=\"const r=this.closest('section');r.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===this));r.querySelectorAll('article').forEach(a=>a.hidden=a.dataset.id!==this.value);const t=r.querySelector('input');t.value='';t.dispatchEvent(new Event('input'))\">Cán bộ, công chức<small>8 nhóm · 20 chuyên đề</small></button></div><input type=\"search\" placeholder=\"Tìm bài, ví dụ AI, chữ ký số…\" aria-label=\"Tìm chuyên đề\" oninput=\"const r=this.closest('section'),f=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replaceAll('đ','d'),q=f(this.value.trim()).split(/\\s+/);let n=0;for(let d of r.querySelectorAll('article:not([hidden]) details')){let m=0;for(let a of d.querySelectorAll('.lesson')){a.hidden=!q.every(k=>f(a.textContent+' '+d.querySelector('summary').textContent+' '+a.dataset.tags).includes(k));if(!a.hidden)m++}d.hidden=!m;d.open=!!this.value.trim()&&m>0;n+=m}r.querySelector('output').textContent=n?'':'Không tìm thấy. Thử từ ngắn hơn hoặc đổi nhóm người học.'\"><output aria-live=\"polite\"></output><article data-id=\"0\" ><p>Công dân thành phố Hà Nội · Phiên bản 1.0</p><details><summary>1. Kiến thức số</summary><a class=\"lesson\" data-tags=\"Ai Dịch OTP QR Thanh VNeID ai công dịch iHanoi khẩu lừa mật thanh toán vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-1.1.pdf\">1.1 · Kiến thức về chuyển đổi số<small>Mở PDF ↗　31 trang　·　267 KB</small></a><a class=\"lesson\" data-tags=\"AI Dịch OTP VNeID ai công dịch iHanoi khẩu lừa mật thanh toán vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-1.2.pdf\">1.2 · Kiến thức về công nghệ số<small>Mở PDF ↗　30 trang　·　262 KB</small></a><a class=\"lesson\" data-tags=\"AI Dịch OTP VNeID công dịch iHanoi khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-1.3.pdf\">1.3 · Kiến thức về trí tuệ nhân tạo (AI)<small>Mở PDF ↗　29 trang　·　266 KB</small></a></details><details><summary>2. Sử dụng thiết bị số và phần mềm</summary><a class=\"lesson\" data-tags=\"Dịch Mật OTP ai công dịch khẩu lừa mật thanh toán vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-2.1.pdf\">2.1 · Sử dụng thiết bị số<small>Mở PDF ↗　28 trang　·　261 KB</small></a><a class=\"lesson\" data-tags=\"Dịch OTP QR Thanh VNeID ai công dịch iHanoi khẩu lừa mật thanh toán vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-2.2.pdf\">2.2 · Sử dụng các phần mềm, ứng dụng phổ biến<small>Mở PDF ↗　30 trang　·　262 KB</small></a></details><details><summary>3. Khai thác thông tin và dữ liệu số</summary><a class=\"lesson\" data-tags=\"AI Dịch Mật OTP QR ai công iHanoi khẩu lừa mật thanh toán vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-3.1.pdf\">3.1 · Duyệt/tìm kiếm/lọc dữ liệu, thông tin và nội dung số<small>Mở PDF ↗　29 trang　·　263 KB</small></a><a class=\"lesson\" data-tags=\"AI Dịch OTP ai công iHanoi khẩu lừa mật vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-3.2.pdf\">3.2 · Đánh giá dữ liệu, thông tin và nội dung số<small>Mở PDF ↗　29 trang　·　262 KB</small></a><a class=\"lesson\" data-tags=\"Dịch OTP VNeID ai công iHanoi khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-3.3.pdf\">3.3 · Quản lý dữ liệu, thông tin, nội dung số<small>Mở PDF ↗　31 trang　·　264 KB</small></a></details><details><summary>4. Giao tiếp và cộng tác trên môi trường số</summary><a class=\"lesson\" data-tags=\"Dịch OTP ai công iHanoi khẩu mật thanh toán vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-4.1.pdf\">4.1 · Tương tác thông qua công nghệ số<small>Mở PDF ↗　29 trang　·　260 KB</small></a><a class=\"lesson\" data-tags=\"Ai Dịch OTP QR ai công khẩu lừa mật vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-4.2.pdf\">4.2 · Chia sẻ dữ liệu, thông tin và nội dung số thông qua công nghệ số<small>Mở PDF ↗　29 trang　·　260 KB</small></a><a class=\"lesson\" data-tags=\"Chữ Dịch Mật OTP Thanh VNeID ai chữ công dịch khẩu ký mật số thanh toán vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-4.3.pdf\">4.3 · Thực thi quyền, nghĩa vụ của công dân trên không gian số<small>Mở PDF ↗　30 trang　·　264 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai Chữ Dịch OTP ai chữ công khẩu ký mật số vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-4.4.pdf\">4.4 · Cộng tác thông qua công nghệ số<small>Mở PDF ↗　30 trang　·　262 KB</small></a><a class=\"lesson\" data-tags=\"Ai Dịch OTP ai công khẩu lừa mật vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-4.5.pdf\">4.5 · Thực hiện quy tắc ứng xử trên không gian mạng<small>Mở PDF ↗　29 trang　·　261 KB</small></a><a class=\"lesson\" data-tags=\"Dịch OTP QR VNeID VneID ai chữ công dịch khẩu ký lừa mật số vneid vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-4.6.pdf\">4.6 · Quản lý danh tính số<small>Mở PDF ↗　30 trang　·　262 KB</small></a></details><details><summary>5. Sáng tạo nội dung số</summary><a class=\"lesson\" data-tags=\"AI Dịch OTP ai công dịch khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-5.1.pdf\">5.1 · Tạo nội dung số<small>Mở PDF ↗　30 trang　·　267 KB</small></a><a class=\"lesson\" data-tags=\"AI Dịch OTP ai công khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-5.2.pdf\">5.2 · Tích hợp và sáng tạo nội dung số<small>Mở PDF ↗　29 trang　·　265 KB</small></a><a class=\"lesson\" data-tags=\"Dịch OTP ai công khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-5.3.pdf\">5.3 · Tuân thủ quy định về bản quyền, giấy phép<small>Mở PDF ↗　29 trang　·　262 KB</small></a><a class=\"lesson\" data-tags=\"AI Dịch OTP QR ai công dịch khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-5.4.pdf\">5.4 · Lập trình<small>Mở PDF ↗　30 trang　·　265 KB</small></a></details><details><summary>6. Bảo vệ an toàn</summary><a class=\"lesson\" data-tags=\"Dịch Lừa Mật OTP QR VNeID ai công dịch khẩu lừa mật vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-6.1.pdf\">6.1 · Bảo vệ thiết bị<small>Mở PDF ↗　30 trang　·　265 KB</small></a><a class=\"lesson\" data-tags=\"Ai Dịch OTP VNeID ai công khẩu lừa mật thanh toán vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-6.2.pdf\">6.2 · Bảo vệ dữ liệu cá nhân và quyền riêng tư<small>Mở PDF ↗　30 trang　·　265 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai Dịch Lừa OTP ai công dịch khẩu lừa mật vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-6.3.pdf\">6.3 · Bảo vệ sức khỏe thể chất và tinh thần<small>Mở PDF ↗　28 trang　·　263 KB</small></a><a class=\"lesson\" data-tags=\"Dịch OTP QR công khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-6.4.pdf\">6.4 · Bảo vệ môi trường<small>Mở PDF ↗　30 trang　·　265 KB</small></a></details><details><summary>7. Giải quyết vấn đề bằng công nghệ số</summary><a class=\"lesson\" data-tags=\"AI Ai Dịch Mật OTP QR VNeID ai công dịch khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-7.1.pdf\">7.1 · Giải quyết vấn đề kỹ thuật<small>Mở PDF ↗　29 trang　·　267 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai Dịch OTP VNeID ai công dịch iHanoi khẩu mật thanh toán vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-7.2.pdf\">7.2 · Xác định nhu cầu, lựa chọn giải pháp công nghệ<small>Mở PDF ↗　32 trang　·　269 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai Dịch OTP ai công dịch khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-7.3.pdf\">7.3 · Sáng tạo nhờ công nghệ số<small>Mở PDF ↗　30 trang　·　270 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai Dịch OTP VNeID ai công khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-7.4.pdf\">7.4 · Xác định khoảng cách về năng lực số<small>Mở PDF ↗　34 trang　·　276 KB</small></a></details><p><strong>Tài liệu cùng bộ</strong> · Mở thư mục và tìm theo mã chuyên đề.</p><div class=\"res\"><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/drive/folders/1zQ0vAjab74bYDqCNLeV4t1rU5PCVyU_W\">Video ↗</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/drive/folders/1taX5Sm1AGkJcQInGfO7CIipzqdzOIDVy\">Trình chiếu ↗</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/drive/folders/14DCFMHoO6d58173VKuEErtRSdPhUM7qE\">Câu hỏi ↗</a></div><p>Nguồn: Sở Khoa học và Công nghệ Hà Nội · QĐ 2833/QĐ-SKHCN ngày 25/12/2026. Các bản PDF trích từ giáo trình kèm theo. Thư mục ngoài có thể yêu cầu quyền truy cập.</p></article><article data-id=\"1\" hidden><p>Đảng viên, cán bộ, công chức, viên chức và người lao động trong hệ thống chính trị thành phố Hà Nội · Phiên bản 2.0</p><details><summary>1. Nhận thức số và tư duy chuyển đổi số</summary><a class=\"lesson\" data-tags=\"AI Ai ai công dịch iHanoi vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-1.1.pdf\">1.1 · Nhận thức về chuyển đổi số, đổi mới sáng tạo<small>Mở PDF ↗　40 trang　·　331 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai VNeID ai công dịch khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-1.2.pdf\">1.2 · Nhận thức về công nghệ số, dữ liệu số, AI<small>Mở PDF ↗　34 trang　·　286 KB</small></a></details><details><summary>2. Khai thác dữ liệu và thông tin</summary><a class=\"lesson\" data-tags=\"AI Dịch OTP ai công dịch vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-2.1.pdf\">2.1 · Tìm kiếm, lọc, khai thác thông tin<small>Mở PDF ↗　32 trang　·　276 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai OTP QR ai\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-2.2.pdf\">2.2 · Kiểm chứng, xác thực dữ liệu, thông tin<small>Mở PDF ↗　34 trang　·　285 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai ai\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-2.3.pdf\">2.3 · Quản lý, lưu trữ, phân tích dữ liệu công việc<small>Mở PDF ↗　38 trang　·　319 KB</small></a></details><details><summary>3. Giao tiếp, hợp tác và thực thi công vụ trên môi trường số</summary><a class=\"lesson\" data-tags=\"AI Ai ai khẩu mật\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-3.1.pdf\">3.1 · Giao tiếp và phối hợp trên môi trường số<small>Mở PDF ↗　29 trang　·　259 KB</small></a><a class=\"lesson\" data-tags=\"AI CHỮ Chữ Dịch KÝ SỐ VNeID ai chữ công khẩu ký mật số vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-3.2.pdf\">3.2 · Danh tính số, chữ ký số, tài khoản công vụ<small>Mở PDF ↗　27 trang　·　253 KB</small></a><a class=\"lesson\" data-tags=\"AI Dịch ai chữ công dịch iHanoi khẩu ký mật số vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-3.3.pdf\">3.3 · Quy tắc ứng xử số, phục vụ người dân, doanh nghiệp<small>Mở PDF ↗　32 trang　·　276 KB</small></a></details><details><summary>4. Sáng tạo nội dung số và tự động hóa công việc</summary><a class=\"lesson\" data-tags=\"AI ai công dịch vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-4.1.pdf\">4.1 · Soạn thảo, tái tạo, tích hợp nội dung số<small>Mở PDF ↗　34 trang　·　285 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai Excel ai\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-4.2.pdf\">4.2 · Tự động hóa tác vụ và tối ưu hóa quy trình<small>Mở PDF ↗　31 trang　·　279 KB</small></a></details><details><summary>5. An toàn thông tin, bảo mật dữ liệu và sử dụng AI có trách nhiệm</summary><a class=\"lesson\" data-tags=\"AI Mật OTP ai chữ khẩu ký mật số\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-5.1.pdf\">5.1 · Bảo vệ thiết bị, tài khoản, hệ thống<small>Mở PDF ↗　27 trang　·　250 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai ai khẩu mật\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-5.2.pdf\">5.2 · Bảo vệ dữ liệu cá nhân, dữ liệu nội bộ, bí mật nhà nước<small>Mở PDF ↗　31 trang　·　264 KB</small></a><a class=\"lesson\" data-tags=\"AI ai công dịch vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-5.3.pdf\">5.3 · Sử dụng AI có trách nhiệm<small>Mở PDF ↗　32 trang　·　274 KB</small></a></details><details><summary>6. Giải quyết vấn đề và cải tiến quy trình bằng công nghệ số</summary><a class=\"lesson\" data-tags=\"AI Ai ai công dịch khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-6.1.pdf\">6.1 · Xác định nhu cầu, lựa chọn giải pháp công nghệ<small>Mở PDF ↗　29 trang　·　257 KB</small></a><a class=\"lesson\" data-tags=\"Ai Dịch ai chữ công ký số vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-6.2.pdf\">6.2 · Cải tiến, tái cấu trúc quy trình số<small>Mở PDF ↗　29 trang　·　259 KB</small></a></details><details><summary>7. Khai thác hệ thống thông tin và nền tảng số dùng chung của Thành phố</summary><a class=\"lesson\" data-tags=\"ai iHanoi\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-7.1.pdf\">7.1 · Sử dụng hệ thống thông tin, nền tảng dùng chung<small>Mở PDF ↗　26 trang　·　247 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai ai iHanoi\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-7.2.pdf\">7.2 · Khai thác dashboard, báo cáo, dữ liệu điều hành<small>Mở PDF ↗　26 trang　·　249 KB</small></a><a class=\"lesson\" data-tags=\"Ai ai công dịch khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-7.3.pdf\">7.3 · Tuân thủ liên thông, chia sẻ dữ liệu<small>Mở PDF ↗　27 trang　·　254 KB</small></a></details><details><summary>8. Lãnh đạo số và quản trị thay đổi</summary><a class=\"lesson\" data-tags=\"AI Ai ai chữ ký số\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-8.1.pdf\">8.1 · Lãnh đạo chuyển đổi số và quản trị thay đổi<small>Mở PDF ↗　30 trang　·　268 KB</small></a><a class=\"lesson\" data-tags=\"Ai ai chữ iHanoi khẩu ký mật số\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-8.2.pdf\">8.2 · Ra quyết định dựa trên dữ liệu và chịu trách nhiệm kết quả<small>Mở PDF ↗　31 trang　·　272 KB</small></a></details><p><strong>Tài liệu cùng bộ</strong> · Mở thư mục và tìm theo mã chuyên đề.</p><div class=\"res\"><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/drive/folders/1OK8LmK6TaS8SM_MICejZljuB2IIB2Be6\">Video ↗</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/drive/folders/1dHK1ysJgjHagqsrWR2Ej0n0C3EhtTEgX\">Trình chiếu ↗</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/drive/folders/1WbSWIVv46Rn-ap3Hk9Mkl6u1MfpNWaZU\">Câu hỏi ↗</a></div><p>Nguồn: Sở Khoa học và Công nghệ Hà Nội · QĐ 2597/QĐ-SKHCN ngày 02/12/2026. Các bản PDF trích từ giáo trình kèm theo. Thư mục ngoài có thể yêu cầu quyền truy cập.</p></article></section>"+'<h2>Hướng dẫn thực hành</h2>'+ searchBox('listSearch','Tìm học liệu…')+'<div id="list"></div>'}
+function learning(){return head('learning','')+"<section id=\"yhstudy\"><style>\n#yhstudy{font:16px/1.5 system-ui;color:#14384a;margin:15px auto 28px}#yhstudy *{box-sizing:border-box}#yhstudy .top{background:linear-gradient(120deg,#095b72,#087b70);color:white;padding:20px;border-radius:20px}#yhstudy .top strong{font-size:23px;display:block;color:white}#yhstudy .tabs,#yhstudy .res{display:flex;gap:7px;margin:13px 0;flex-wrap:wrap}#yhstudy button,#yhstudy .res a{background:#e2efef;color:#155668;flex:1;border:0;border-radius:13px;cursor:pointer;padding:13px 6px;text-align:center;font:650 15px/1.4 system-ui}#yhstudy button[aria-pressed=true]{background:#066d63;color:white}#yhstudy small{display:block;font-size:13px;font-weight:400;margin-top:4px}#yhstudy [hidden]{display:none!important}#yhstudy input{width:100%;background:white;border:1px solid #b3cfcf;border-radius:13px;padding:14px;font:16px system-ui;margin:6px 0;color:#14384a}#yhstudy details{background:white;border:1px solid #dae8eb;border-radius:15px;margin:9px 0}#yhstudy summary{padding:15px;cursor:pointer;font-weight:650;color:#08675f}#yhstudy a{text-decoration:none}#yhstudy .lesson{display:block;padding:13px 14px;border-top:1px solid #e0eeee;color:#193849;font-weight:600}#yhstudy .lesson small{color:#087068}#yhstudy .lesson:hover{background:#edfaf8}#yhstudy p{font-size:14px;color:#4f6572;margin:10px 0}#yhstudy .res a{font-size:14px;flex-basis:27%}#yhstudy .tabs button{min-width:125px}#yhstudy footer{font-size:13px;color:#506575;padding:10px 0}</style>\n<div class=\"top\">HÀ NỘI　 /　 HỌC LIỆU SỐ<strong>Bạn muốn học gì?</strong>Chọn đối tượng rồi mở một chuyên đề.</div><div class=\"tabs\"><button type=\"button\" value=\"0\" aria-pressed=\"true\" onclick=\"const r=this.closest('section');r.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===this));r.querySelectorAll('article').forEach(a=>a.hidden=a.dataset.id!==this.value);const t=r.querySelector('input');t.value='';t.dispatchEvent(new Event('input'))\">Công dân<small>7 nhóm · 26 chuyên đề</small></button><button type=\"button\" value=\"1\" aria-pressed=\"false\" onclick=\"const r=this.closest('section');r.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===this));r.querySelectorAll('article').forEach(a=>a.hidden=a.dataset.id!==this.value);const t=r.querySelector('input');t.value='';t.dispatchEvent(new Event('input'))\">Cán bộ, công chức<small>8 nhóm · 20 chuyên đề</small></button></div><input type=\"search\" placeholder=\"Tìm bài, ví dụ AI, chữ ký số…\" aria-label=\"Tìm chuyên đề\" oninput=\"const r=this.closest('section'),f=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replaceAll('đ','d'),q=f(this.value.trim()).split(/\\s+/);let n=0;for(let d of r.querySelectorAll('article:not([hidden]) details')){let m=0;for(let a of d.querySelectorAll('.lesson')){a.hidden=!q.every(k=>f(a.textContent+' '+d.querySelector('summary').textContent+' '+a.dataset.tags).includes(k));if(!a.hidden)m++}d.hidden=!m;d.open=!!this.value.trim()&&m>0;n+=m}r.querySelector('output').textContent=n?'':'Không tìm thấy. Thử từ ngắn hơn hoặc đổi nhóm người học.'\"><output aria-live=\"polite\"></output><article data-id=\"0\" ><p>Công dân thành phố Hà Nội · Phiên bản 1.0</p><details><summary>1. Kiến thức số</summary><a class=\"lesson\" data-tags=\"Ai Dịch OTP QR Thanh VNeID ai công dịch iHanoi khẩu lừa mật thanh toán vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-1.1.pdf\">1.1 · Kiến thức về chuyển đổi số<small>Mở PDF ↗　31 trang　·　267 KB</small></a><a class=\"lesson\" data-tags=\"AI Dịch OTP VNeID ai công dịch iHanoi khẩu lừa mật thanh toán vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-1.2.pdf\">1.2 · Kiến thức về công nghệ số<small>Mở PDF ↗　30 trang　·　262 KB</small></a><a class=\"lesson\" data-tags=\"AI Dịch OTP VNeID công dịch iHanoi khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-1.3.pdf\">1.3 · Kiến thức về trí tuệ nhân tạo (AI)<small>Mở PDF ↗　29 trang　·　266 KB</small></a></details><details><summary>2. Sử dụng thiết bị số và phần mềm</summary><a class=\"lesson\" data-tags=\"Dịch Mật OTP ai công dịch khẩu lừa mật thanh toán vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-2.1.pdf\">2.1 · Sử dụng thiết bị số<small>Mở PDF ↗　28 trang　·　261 KB</small></a><a class=\"lesson\" data-tags=\"Dịch OTP QR Thanh VNeID ai công dịch iHanoi khẩu lừa mật thanh toán vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-2.2.pdf\">2.2 · Sử dụng các phần mềm, ứng dụng phổ biến<small>Mở PDF ↗　30 trang　·　262 KB</small></a></details><details><summary>3. Khai thác thông tin và dữ liệu số</summary><a class=\"lesson\" data-tags=\"AI Dịch Mật OTP QR ai công iHanoi khẩu lừa mật thanh toán vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-3.1.pdf\">3.1 · Duyệt/tìm kiếm/lọc dữ liệu, thông tin và nội dung số<small>Mở PDF ↗　29 trang　·　263 KB</small></a><a class=\"lesson\" data-tags=\"AI Dịch OTP ai công iHanoi khẩu lừa mật vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-3.2.pdf\">3.2 · Đánh giá dữ liệu, thông tin và nội dung số<small>Mở PDF ↗　29 trang　·　262 KB</small></a><a class=\"lesson\" data-tags=\"Dịch OTP VNeID ai công iHanoi khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-3.3.pdf\">3.3 · Quản lý dữ liệu, thông tin, nội dung số<small>Mở PDF ↗　31 trang　·　264 KB</small></a></details><details><summary>4. Giao tiếp và cộng tác trên môi trường số</summary><a class=\"lesson\" data-tags=\"Dịch OTP ai công iHanoi khẩu mật thanh toán vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-4.1.pdf\">4.1 · Tương tác thông qua công nghệ số<small>Mở PDF ↗　29 trang　·　260 KB</small></a><a class=\"lesson\" data-tags=\"Ai Dịch OTP QR ai công khẩu lừa mật vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-4.2.pdf\">4.2 · Chia sẻ dữ liệu, thông tin và nội dung số thông qua công nghệ số<small>Mở PDF ↗　29 trang　·　260 KB</small></a><a class=\"lesson\" data-tags=\"Chữ Dịch Mật OTP Thanh VNeID ai chữ công dịch khẩu ký mật số thanh toán vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-4.3.pdf\">4.3 · Thực thi quyền, nghĩa vụ của công dân trên không gian số<small>Mở PDF ↗　30 trang　·　264 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai Chữ Dịch OTP ai chữ công khẩu ký mật số vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-4.4.pdf\">4.4 · Cộng tác thông qua công nghệ số<small>Mở PDF ↗　30 trang　·　262 KB</small></a><a class=\"lesson\" data-tags=\"Ai Dịch OTP ai công khẩu lừa mật vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-4.5.pdf\">4.5 · Thực hiện quy tắc ứng xử trên không gian mạng<small>Mở PDF ↗　29 trang　·　261 KB</small></a><a class=\"lesson\" data-tags=\"Dịch OTP QR VNeID VneID ai chữ công dịch khẩu ký lừa mật số vneid vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-4.6.pdf\">4.6 · Quản lý danh tính số<small>Mở PDF ↗　30 trang　·　262 KB</small></a></details><details><summary>5. Sáng tạo nội dung số</summary><a class=\"lesson\" data-tags=\"AI Dịch OTP ai công dịch khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-5.1.pdf\">5.1 · Tạo nội dung số<small>Mở PDF ↗　30 trang　·　267 KB</small></a><a class=\"lesson\" data-tags=\"AI Dịch OTP ai công khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-5.2.pdf\">5.2 · Tích hợp và sáng tạo nội dung số<small>Mở PDF ↗　29 trang　·　265 KB</small></a><a class=\"lesson\" data-tags=\"Dịch OTP ai công khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-5.3.pdf\">5.3 · Tuân thủ quy định về bản quyền, giấy phép<small>Mở PDF ↗　29 trang　·　262 KB</small></a><a class=\"lesson\" data-tags=\"AI Dịch OTP QR ai công dịch khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-5.4.pdf\">5.4 · Lập trình<small>Mở PDF ↗　30 trang　·　265 KB</small></a></details><details><summary>6. Bảo vệ an toàn</summary><a class=\"lesson\" data-tags=\"Dịch Lừa Mật OTP QR VNeID ai công dịch khẩu lừa mật vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-6.1.pdf\">6.1 · Bảo vệ thiết bị<small>Mở PDF ↗　30 trang　·　265 KB</small></a><a class=\"lesson\" data-tags=\"Ai Dịch OTP VNeID ai công khẩu lừa mật thanh toán vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-6.2.pdf\">6.2 · Bảo vệ dữ liệu cá nhân và quyền riêng tư<small>Mở PDF ↗　30 trang　·　265 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai Dịch Lừa OTP ai công dịch khẩu lừa mật vụ đảo\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-6.3.pdf\">6.3 · Bảo vệ sức khỏe thể chất và tinh thần<small>Mở PDF ↗　28 trang　·　263 KB</small></a><a class=\"lesson\" data-tags=\"Dịch OTP QR công khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-6.4.pdf\">6.4 · Bảo vệ môi trường<small>Mở PDF ↗　30 trang　·　265 KB</small></a></details><details><summary>7. Giải quyết vấn đề bằng công nghệ số</summary><a class=\"lesson\" data-tags=\"AI Ai Dịch Mật OTP QR VNeID ai công dịch khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-7.1.pdf\">7.1 · Giải quyết vấn đề kỹ thuật<small>Mở PDF ↗　29 trang　·　267 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai Dịch OTP VNeID ai công dịch iHanoi khẩu mật thanh toán vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-7.2.pdf\">7.2 · Xác định nhu cầu, lựa chọn giải pháp công nghệ<small>Mở PDF ↗　32 trang　·　269 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai Dịch OTP ai công dịch khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-7.3.pdf\">7.3 · Sáng tạo nhờ công nghệ số<small>Mở PDF ↗　30 trang　·　270 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai Dịch OTP VNeID ai công khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-dan-7.4.pdf\">7.4 · Xác định khoảng cách về năng lực số<small>Mở PDF ↗　34 trang　·　276 KB</small></a></details><p><strong>Tài liệu cùng bộ</strong> · Mở thư mục và tìm theo mã chuyên đề.</p><div class=\"res\"><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/drive/folders/1zQ0vAjab74bYDqCNLeV4t1rU5PCVyU_W\">Video ↗</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/drive/folders/1taX5Sm1AGkJcQInGfO7CIipzqdzOIDVy\">Trình chiếu ↗</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/drive/folders/14DCFMHoO6d58173VKuEErtRSdPhUM7qE\">Câu hỏi ↗</a></div><p>Nguồn: Sở Khoa học và Công nghệ Hà Nội · QĐ 2833/QĐ-SKHCN ngày 25/12/2026. Các bản PDF trích từ giáo trình kèm theo. Thư mục ngoài có thể yêu cầu quyền truy cập.</p></article><article data-id=\"1\" hidden><p>Đảng viên, cán bộ, công chức, viên chức và người lao động trong hệ thống chính trị thành phố Hà Nội · Phiên bản 2.0</p><details><summary>1. Nhận thức số và tư duy chuyển đổi số</summary><a class=\"lesson\" data-tags=\"AI Ai ai công dịch iHanoi vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-1.1.pdf\">1.1 · Nhận thức về chuyển đổi số, đổi mới sáng tạo<small>Mở PDF ↗　40 trang　·　331 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai VNeID ai công dịch khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-1.2.pdf\">1.2 · Nhận thức về công nghệ số, dữ liệu số, AI<small>Mở PDF ↗　34 trang　·　286 KB</small></a></details><details><summary>2. Khai thác dữ liệu và thông tin</summary><a class=\"lesson\" data-tags=\"AI Dịch OTP ai công dịch vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-2.1.pdf\">2.1 · Tìm kiếm, lọc, khai thác thông tin<small>Mở PDF ↗　32 trang　·　276 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai OTP QR ai\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-2.2.pdf\">2.2 · Kiểm chứng, xác thực dữ liệu, thông tin<small>Mở PDF ↗　34 trang　·　285 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai ai\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-2.3.pdf\">2.3 · Quản lý, lưu trữ, phân tích dữ liệu công việc<small>Mở PDF ↗　38 trang　·　319 KB</small></a></details><details><summary>3. Giao tiếp, hợp tác và thực thi công vụ trên môi trường số</summary><a class=\"lesson\" data-tags=\"AI Ai ai khẩu mật\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-3.1.pdf\">3.1 · Giao tiếp và phối hợp trên môi trường số<small>Mở PDF ↗　29 trang　·　259 KB</small></a><a class=\"lesson\" data-tags=\"AI CHỮ Chữ Dịch KÝ SỐ VNeID ai chữ công khẩu ký mật số vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-3.2.pdf\">3.2 · Danh tính số, chữ ký số, tài khoản công vụ<small>Mở PDF ↗　27 trang　·　253 KB</small></a><a class=\"lesson\" data-tags=\"AI Dịch ai chữ công dịch iHanoi khẩu ký mật số vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-3.3.pdf\">3.3 · Quy tắc ứng xử số, phục vụ người dân, doanh nghiệp<small>Mở PDF ↗　32 trang　·　276 KB</small></a></details><details><summary>4. Sáng tạo nội dung số và tự động hóa công việc</summary><a class=\"lesson\" data-tags=\"AI ai công dịch vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-4.1.pdf\">4.1 · Soạn thảo, tái tạo, tích hợp nội dung số<small>Mở PDF ↗　34 trang　·　285 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai Excel ai\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-4.2.pdf\">4.2 · Tự động hóa tác vụ và tối ưu hóa quy trình<small>Mở PDF ↗　31 trang　·　279 KB</small></a></details><details><summary>5. An toàn thông tin, bảo mật dữ liệu và sử dụng AI có trách nhiệm</summary><a class=\"lesson\" data-tags=\"AI Mật OTP ai chữ khẩu ký mật số\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-5.1.pdf\">5.1 · Bảo vệ thiết bị, tài khoản, hệ thống<small>Mở PDF ↗　27 trang　·　250 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai ai khẩu mật\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-5.2.pdf\">5.2 · Bảo vệ dữ liệu cá nhân, dữ liệu nội bộ, bí mật nhà nước<small>Mở PDF ↗　31 trang　·　264 KB</small></a><a class=\"lesson\" data-tags=\"AI ai công dịch vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-5.3.pdf\">5.3 · Sử dụng AI có trách nhiệm<small>Mở PDF ↗　32 trang　·　274 KB</small></a></details><details><summary>6. Giải quyết vấn đề và cải tiến quy trình bằng công nghệ số</summary><a class=\"lesson\" data-tags=\"AI Ai ai công dịch khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-6.1.pdf\">6.1 · Xác định nhu cầu, lựa chọn giải pháp công nghệ<small>Mở PDF ↗　29 trang　·　257 KB</small></a><a class=\"lesson\" data-tags=\"Ai Dịch ai chữ công ký số vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-6.2.pdf\">6.2 · Cải tiến, tái cấu trúc quy trình số<small>Mở PDF ↗　29 trang　·　259 KB</small></a></details><details><summary>7. Khai thác hệ thống thông tin và nền tảng số dùng chung của Thành phố</summary><a class=\"lesson\" data-tags=\"ai iHanoi\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-7.1.pdf\">7.1 · Sử dụng hệ thống thông tin, nền tảng dùng chung<small>Mở PDF ↗　26 trang　·　247 KB</small></a><a class=\"lesson\" data-tags=\"AI Ai ai iHanoi\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-7.2.pdf\">7.2 · Khai thác dashboard, báo cáo, dữ liệu điều hành<small>Mở PDF ↗　26 trang　·　249 KB</small></a><a class=\"lesson\" data-tags=\"Ai ai công dịch khẩu mật vụ\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-7.3.pdf\">7.3 · Tuân thủ liên thông, chia sẻ dữ liệu<small>Mở PDF ↗　27 trang　·　254 KB</small></a></details><details><summary>8. Lãnh đạo số và quản trị thay đổi</summary><a class=\"lesson\" data-tags=\"AI Ai ai chữ ký số\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-8.1.pdf\">8.1 · Lãnh đạo chuyển đổi số và quản trị thay đổi<small>Mở PDF ↗　30 trang　·　268 KB</small></a><a class=\"lesson\" data-tags=\"Ai ai chữ iHanoi khẩu ký mật số\" target=\"_blank\" rel=\"noopener\" href=\"hoc-lieu/cong-vu-8.2.pdf\">8.2 · Ra quyết định dựa trên dữ liệu và chịu trách nhiệm kết quả<small>Mở PDF ↗　31 trang　·　272 KB</small></a></details><p><strong>Tài liệu cùng bộ</strong> · Mở thư mục và tìm theo mã chuyên đề.</p><div class=\"res\"><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/drive/folders/1OK8LmK6TaS8SM_MICejZljuB2IIB2Be6\">Video ↗</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/drive/folders/1dHK1ysJgjHagqsrWR2Ej0n0C3EhtTEgX\">Trình chiếu ↗</a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://drive.google.com/drive/folders/1WbSWIVv46Rn-ap3Hk9Mkl6u1MfpNWaZU\">Câu hỏi ↗</a></div><p>Nguồn: Sở Khoa học và Công nghệ Hà Nội · QĐ 2597/QĐ-SKHCN ngày 02/12/2026. Các bản PDF trích từ giáo trình kèm theo. Thư mục ngoài có thể yêu cầu quyền truy cập.</p></article></section>"+'<div id="yhExam"></div><details class="card"><summary style="cursor:pointer;font-weight:700">Hướng dẫn thực hành</summary>'+searchBox('listSearch','Tìm hướng dẫn…')+'<div id="list"></div></details>'}
 function guide(g){return head('learning','Học liệu tham khảo')+`<article class="card guide"><span class="pill">${esc(g.tag)}</span><h2 style="margin:12px 0">${esc(g.title)}</h2><p>${esc(g.text)}</p>${g.steps.length?`<ol>${g.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}<div class="actions">${ext(g.url,'Truy cập nguồn chính thức')}${g.file?ext(g.file,'Tải tài liệu'):''}<a class="secondary" href="#learning">← Tất cả học liệu</a></div></article>`}
 function contact(){let c=D.contact;return head('contact','Thông tin liên hệ được công khai trên Trang thông tin điện tử phường.')+`<article class="card"><h2>${esc(c.name)}</h2><p>${esc(c.address)}</p><div class="actions"><a class="primary" href="tel:${esc(c.phone)}">${I('contact')} ${esc(c.displayPhone)}</a><a class="secondary" href="mailto:${esc(c.email)}">Gửi email</a></div><p>${esc(c.email)}</p>${ext(D.portal,'Trang thông tin điện tử')}${ext(c.source,'Nguồn')}</article><article class="card"><h3>Vị trí trụ sở</h3><iframe title="Trụ sở UBND phường Yên Hòa" class="mapframe" loading="lazy" src="${esc(mapEmbed(c))}"></iframe><div class="actions">${ext(mapDir(c),'Chỉ đường','primary')}</div></article>`}
 function navigation(k){$('#bottom').innerHTML=[['home','Trang chủ','home'],['news','Tin tức','news'],['maps','Bản đồ','map'],['contact','Liên hệ','contact']].map(([id,label,icon])=>`<a href="#${id}" ${id===k||(id==='maps'&&['support','heritage','shopping','schools','health','parks','bvt'].includes(k))?'aria-current="page"':''}>${I(icon)}<span>${label}</span></a>`).join('')}
+const yhLocations={"schools": [{"name": "Trường Mầm non Yên Hòa – Điểm trường chính", "description": "Trước sắp xếp: Trường Mầm non Yên Hòa", "address": "Số 106 phố Hạ Yên Quyết", "query": "Số 106 phố Hạ Yên Quyết, phường Yên Hòa, Hà Nội", "level": "0", "alias": "MN"}, {"name": "Trường Mầm non Yên Hòa – Phân hiệu 1", "description": "Trước sắp xếp: Trường Mầm non Sơn Ca", "address": "Số 9, ngõ 48 đường Nguyễn Chánh", "query": "Số 9, ngõ 48 đường Nguyễn Chánh, phường Yên Hòa, Hà Nội", "level": "0", "alias": "MN"}, {"name": "Trường Mầm non Yên Hòa – Phân hiệu 2", "description": "Trước sắp xếp: Trường Mầm non Nam Trung Yên", "address": "Số 24 phố Đinh Núp", "query": "Số 24 phố Đinh Núp, phường Yên Hòa, Hà Nội", "level": "0", "alias": "MN"}, {"name": "Trường Mầm non Bình Minh – Điểm trường chính", "description": "Trước sắp xếp: Trường Mầm non Bình Minh", "address": "Số 3 phố Nguyễn Xuân Nham", "query": "Số 3 phố Nguyễn Xuân Nham, phường Yên Hòa, Hà Nội", "level": "0", "alias": "MN"}, {"name": "Trường Mầm non Bình Minh – Phân hiệu", "description": "Trước sắp xếp: Trường Mầm non Tuổi Thơ", "address": "Số 16 phố Đinh Núp", "query": "Số 16 phố Đinh Núp, phường Yên Hòa, Hà Nội", "level": "0", "alias": "MN"}, {"name": "Trường Mầm non Trung Hòa – Điểm trường chính", "description": "Trước sắp xếp: Trường Mầm non Hoa Sen", "address": "Số 3 phố Nguyễn Xuân Linh", "query": "Số 3 phố Nguyễn Xuân Linh, phường Yên Hòa, Hà Nội", "level": "0", "alias": "MN"}, {"name": "Trường Mầm non Trung Hòa – Phân hiệu", "description": "Trước sắp xếp: Trường Mầm non Trung Hòa", "address": "Số 5 ngõ 37 phố Nguyễn Thị Định", "query": "Số 5 ngõ 37 phố Nguyễn Thị Định, phường Yên Hòa, Hà Nội", "level": "0", "alias": "MN"}, {"name": "Trường Mầm non Lý Thái Tổ – Cơ sở 1", "description": "", "address": "38, ngõ 23 Đỗ Quang", "query": "38, ngõ 23 Đỗ Quang, phường Yên Hòa, Hà Nội", "level": "0", "alias": "MN"}, {"name": "Trường Mầm non Lý Thái Tổ – Cơ sở 2", "description": "", "address": "2 Nguyễn Thị Thập", "query": "2 Nguyễn Thị Thập, phường Yên Hòa, Hà Nội", "level": "0", "alias": "MN"}, {"name": "Trường Tiểu học Yên Hòa – Điểm trường chính", "description": "Trước sắp xếp: Trường Tiểu học Nam Trung Yên", "address": "Số 1 phố Nguyễn Quốc Trị", "query": "Số 1 phố Nguyễn Quốc Trị, phường Yên Hòa, Hà Nội", "level": "1", "alias": "TH"}, {"name": "Trường Tiểu học Yên Hòa – Phân hiệu", "description": "Trước sắp xếp: Trường Tiểu học Yên Hòa", "address": "Số 108 phố Hạ Yên Quyết", "query": "Số 108 phố Hạ Yên Quyết, phường Yên Hòa, Hà Nội", "level": "1", "alias": "TH"}, {"name": "Trường Tiểu học Trung Hòa – Điểm trường chính", "description": "Trước sắp xếp: Trường Tiểu học Trung Yên", "address": "Số 96 đường Nguyễn Chánh", "query": "Số 96 đường Nguyễn Chánh, phường Yên Hòa, Hà Nội", "level": "1", "alias": "TH"}, {"name": "Trường Tiểu học Trung Hòa – Phân hiệu", "description": "Trước sắp xếp: Trường Tiểu học Trung Hòa", "address": "Số 1 ngõ 22 phố Trung Kính", "query": "Số 1 ngõ 22 phố Trung Kính, phường Yên Hòa, Hà Nội", "level": "1", "alias": "TH"}, {"name": "Trường Tiểu học Nguyễn Viết Xuân", "description": "", "address": "2/15, ngõ 193 Trung Kính", "query": "2/15, ngõ 193 Trung Kính, phường Yên Hòa, Hà Nội", "level": "1", "alias": "TH"}, {"name": "Trường Tiểu học Nguyễn Siêu", "description": "", "address": "38 Nguyễn Xuân Nham", "query": "38 Nguyễn Xuân Nham, phường Yên Hòa, Hà Nội", "level": "1", "alias": "TH"}, {"name": "Trường Tiểu học Lý Thái Tổ", "description": "", "address": "56 Nguyễn Thị Định", "query": "56 Nguyễn Thị Định, phường Yên Hòa, Hà Nội", "level": "1", "alias": "TH"}, {"name": "Trường THCS Yên Hòa – Điểm trường chính", "description": "Trước sắp xếp: Trường THCS Yên Hòa", "address": "Số 226 phố Trung Kính", "query": "Số 226 phố Trung Kính, phường Yên Hòa, Hà Nội", "level": "2", "alias": "trung học cơ sở"}, {"name": "Trường THCS Yên Hòa – Phân hiệu", "description": "Trước sắp xếp: Trường THCS Nguyễn Như Uyên", "address": "Số 1 phố Nguyễn Xuân Nham", "query": "Số 1 phố Nguyễn Xuân Nham, phường Yên Hòa, Hà Nội", "level": "2", "alias": "trung học cơ sở"}, {"name": "Trường THCS Trung Hòa – Điểm trường chính", "description": "Trước sắp xếp: Trường THCS Trung Hòa", "address": "Số 3 ngõ 22 phố Trung Kính", "query": "Số 3 ngõ 22 phố Trung Kính, phường Yên Hòa, Hà Nội", "level": "2", "alias": "trung học cơ sở"}, {"name": "Trường THCS Trung Hòa – Phân hiệu", "description": "Trước sắp xếp: Trường THCS Nam Trung Yên", "address": "Số 11 phố Nguyễn Quốc Trị", "query": "Số 11 phố Nguyễn Quốc Trị, phường Yên Hòa, Hà Nội", "level": "2", "alias": "trung học cơ sở"}, {"name": "Trường THCS Trần Duy Hưng", "description": "", "address": "5 Nguyễn Xuân Linh", "query": "5 Nguyễn Xuân Linh, phường Yên Hòa, Hà Nội", "level": "2", "alias": "trung học cơ sở"}, {"name": "Trường THCS Cầu Giấy", "description": "", "address": "9 Nguyễn Xuân Nham", "query": "9 Nguyễn Xuân Nham, phường Yên Hòa, Hà Nội", "level": "2", "alias": "trung học cơ sở"}, {"name": "Trường THCS và THPT Nguyễn Siêu", "description": "", "address": "35 Mạc Thái Tổ", "query": "35 Mạc Thái Tổ, phường Yên Hòa, Hà Nội", "level": "23", "alias": "trung học cơ sở trung học phổ thông"}, {"name": "Trường THPT Yên Hòa", "description": "", "address": "Ngõ 251 Nguyễn Khang", "query": "Ngõ 251 Nguyễn Khang, phường Yên Hòa, Hà Nội", "level": "3", "alias": "trung học phổ thông"}, {"name": "Trường THPT chuyên Hà Nội – Amsterdam", "description": "", "address": "1 Hoàng Minh Giám", "query": "1 Hoàng Minh Giám, phường Yên Hòa, Hà Nội", "level": "3", "alias": "trung học phổ thông"}, {"name": "Trường THPT Lương Văn Can", "description": "", "address": "Lô NT1, Khu đô thị Nam Trung Yên", "query": "Lô NT1, Khu đô thị Nam Trung Yên, phường Yên Hòa, Hà Nội", "level": "3", "alias": "trung học phổ thông"}, {"name": "Trường THPT Lý Thái Tổ", "description": "", "address": "165 Hoàng Ngân", "query": "165 Hoàng Ngân, phường Yên Hòa, Hà Nội", "level": "3", "alias": "trung học phổ thông"}], "health": [{"name": "Trạm Y tế phường Yên Hòa", "address": "Số 77, ngõ 189 Nguyễn Ngọc Vũ, phường Yên Hòa, Hà Nội", "description": "Trạm y tế", "source": "https://datafiles.hanoi.gov.vn/gov-hni/6778/FileDieuKienHoatDong/2026/1/13/13-1-2026%20%20Ti%C3%AAm%20ch%E1%BB%A7ng%20.pdf#page=25", "query": "Số 77, ngõ 189 Nguyễn Ngọc Vũ, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám đa khoa Đại học Phenikaa Hoàng Ngân", "address": "Tầng 1, 2, 3, số 167 phố Hoàng Ngân, phường Yên Hòa, Hà Nội", "description": "Phòng khám đa khoa", "source": "https://datafiles.hanoi.gov.vn/gov-hni/6778/FileDangKyHanhNghe/2026/1/28/2521%20Ph%C3%B2ng%20kh%C3%A1m%20%C4%91a%20khoa%20%C4%91%E1%BA%A1i%20h%E1%BB%8Dc%20Phenikaa%20Ho%C3%A0ng%20Ng%C3%A2n-%20Chi%20nh%C3%A1nh%20c%C3%B4ng%20ty%20c%E1%BB%95%20ph%E1%BA%A7n%20y%20h%E1%BB%8Dc%20V%C4%A9nh%20Thi%E1%BB%87n.pdf#page=1", "query": "số 167 phố Hoàng Ngân, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám đa khoa quốc tế Thu Cúc", "address": "Số 216 đường Trần Duy Hưng, phường Yên Hòa, Hà Nội", "description": "Phòng khám đa khoa", "source": "https://datafiles.hanoi.gov.vn/gov-hni/6778/FileDangKyHanhNghe/2026/3/16/3057%20PK%20Thu%20C%C3%BAc.pdf#page=1", "query": "Số 216 đường Trần Duy Hưng, phường Yên Hòa, Hà Nội"}, {"name": "Dr. Trường – Nha khoa Á Châu", "address": "Số 237 đường Nguyễn Ngọc Vũ, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 237 đường Nguyễn Ngọc Vũ, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Thành Thu", "address": "Tầng 1, số 142 phố Trung Kính, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "số 142 phố Trung Kính, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Imed Premium", "address": "Tầng 3, tòa nhà 125 phố Hoàng Ngân, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "tòa nhà 125 phố Hoàng Ngân, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Răng Hàm Mặt – 195 Hoa Bằng", "address": "Số 195, phố Hoa Bằng, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 195, phố Hoa Bằng, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Như Hải", "address": "Số 135, phố Trung Kính, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 135, phố Trung Kính, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Trung Kính", "address": "Số 121, phố Trung Kính, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 121, phố Trung Kính, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa ASEAN", "address": "Số 15A đường Nguyễn Khang, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 15A đường Nguyễn Khang, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Minh Thu", "address": "Số 92, phố Hoàng Ngân, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 92, phố Hoàng Ngân, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Oze", "address": "Số 150A đường Trần Duy Hưng, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 150A đường Trần Duy Hưng, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Việt Pháp – Trần Duy Hưng", "address": "Số 24 Trần Duy Hưng, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 24 Trần Duy Hưng, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Unidental Việt Nam", "address": "Số 215A Nguyễn Ngọc Vũ, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 215A Nguyễn Ngọc Vũ, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Việt", "address": "Tầng 1, lô số A12, khu giãn dân phường Yên Hòa, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "lô số A12, khu giãn dân phường Yên Hòa, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Như Hoa", "address": "Tầng 2, số 24 đường Trung Hòa, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "số 24 đường Trung Hòa, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Châu Á Thái Bình Dương", "address": "Tầng 1 số 106, đường Nguyễn Khang, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "số 106, đường Nguyễn Khang, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Bảo Minh", "address": "Số 163, phố Trung Kính, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 163, phố Trung Kính, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Aquacare Việt Nam", "address": "Số 173C Nguyễn Ngọc Vũ, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 173C Nguyễn Ngọc Vũ, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Lavita", "address": "Lô T1-10, tầng 1, tòa 34T, khu đô thị Trung Hòa – Nhân Chính, đường Hoàng Đạo Thúy, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Lô T1-10, tầng 1, tòa 34T, khu đô thị Trung Hòa – Nhân Chính, đường Hoàng Đạo Thúy, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa My Smile", "address": "Số 14, ngõ 171 đường Nguyễn Ngọc Vũ, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 14, ngõ 171 đường Nguyễn Ngọc Vũ, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Răng Hàm Mặt – 25A1 Trần Duy Hưng", "address": "Tầng 1, 2, số 25A1, đường Trần Duy Hưng, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "số 25A1, đường Trần Duy Hưng, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Việt Ý", "address": "Số 3H1, ngõ 20 Trần Kim Xuyến, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 3H1, ngõ 20 Trần Kim Xuyến, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Sản phụ khoa Chuyên Nghiệp", "address": "Số 43, đường Nguyễn Khang, phường Yên Hòa, Hà Nội", "description": "Sản phụ khoa", "query": "Số 43, đường Nguyễn Khang, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Da liễu – Trần Duy Hưng", "address": "Số 65, đường Trần Duy Hưng, phường Yên Hòa, Hà Nội", "description": "Da liễu", "query": "Số 65, đường Trần Duy Hưng, phường Yên Hòa, Hà Nội"}, {"name": "Phòng xét nghiệm Sàng lọc TS", "address": "Tầng 3, số 43 đường Nguyễn Khang, phường Yên Hòa, Hà Nội", "description": "Xét nghiệm", "query": "số 43 đường Nguyễn Khang, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Mắt Minh Anh", "address": "Tầng 1, tòa nhà 113, số 299 phố Trung Kính, phường Yên Hòa, Hà Nội", "description": "Mắt", "query": "tòa nhà 113, số 299 phố Trung Kính, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Phụ sản 37 Trần Kim Xuyến", "address": "Số 38, ngõ 37, phố Trần Kim Xuyến, phường Yên Hòa, Hà Nội", "description": "Sản phụ khoa", "query": "Số 38, ngõ 37, phố Trần Kim Xuyến, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Đông y Trần Gia", "address": "Số 12M1 đường Nguyễn Khang, phường Yên Hòa, Hà Nội", "description": "Y học cổ truyền", "query": "Số 12M1 đường Nguyễn Khang, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Miso", "address": "Số 291 đường Nguyễn Khang, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 291 đường Nguyễn Khang, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Mắt Bảo Châu", "address": "Ô 106, tầng 1, tòa CT4 Vimeco, đường Nguyễn Chánh, phường Yên Hòa, Hà Nội", "description": "Mắt", "query": "Ô 106, tầng 1, tòa CT4 Vimeco, đường Nguyễn Chánh, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Nội tổng hợp Galant", "address": "Tầng 2, số 15, ngõ 143 Trung Kính, phường Yên Hòa, Hà Nội", "description": "Nội khoa", "query": "số 15, ngõ 143 Trung Kính, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Suri", "address": "Số 176 phố Hoàng Ngân, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 176 phố Hoàng Ngân, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Răng Hàm Mặt – Parkway TDH", "address": "Tầng 1-4 số 204 đường Trần Duy Hưng, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "số 204 đường Trần Duy Hưng, phường Yên Hòa, Hà Nội"}, {"name": "Phòng xét nghiệm công nghệ cao Health Care VN", "address": "Tầng 3–4, số 38-M2, khu đô thị Yên Hòa, phường Yên Hòa, Hà Nội", "description": "Xét nghiệm", "query": "số 38-M2, khu đô thị Yên Hòa, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Gia Đình", "address": "Căn 11-B, khu nhà ở thấp tầng tại ô đất A10, KĐT Nam Trung Yên, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Căn 11-B, khu nhà ở thấp tầng tại ô đất A10, KĐT Nam Trung Yên, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Răng Hàm Mặt – 95 Trung Hòa", "address": "Tầng 1, 2, 3 số 95 phố Trung Hòa, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "số 95 phố Trung Hòa, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Wesmile", "address": "Số 41, phố Đỗ Quang, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 41, phố Đỗ Quang, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Việt Pháp – Vũ Phạm Hàm", "address": "Số 74 phố Vũ Phạm Hàm, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 74 phố Vũ Phạm Hàm, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Răng Hàm Mặt Nguyễn Hữu Duy", "address": "Số 45, ngõ 59, phố Nguyễn Bá Khoản, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 45, ngõ 59, phố Nguyễn Bá Khoản, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Nội tim mạch Thái Việt", "address": "Tầng 4, số 233 phố Yên Hòa, phường Yên Hòa, Hà Nội", "description": "Nội khoa", "query": "số 233 phố Yên Hòa, phường Yên Hòa, Hà Nội"}, {"name": "Phòng X-quang Răng Hàm Mặt", "address": "Tầng 1, số 1, ngõ 88 phố Trung Kính, phường Yên Hòa, Hà Nội", "description": "X-quang răng", "query": "số 1, ngõ 88 phố Trung Kính, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Răng Hàm Mặt Đại học Phenikaa", "address": "Tầng 4, số 167 phố Hoàng Ngân, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "số 167 phố Hoàng Ngân, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Quốc tế Bảo Ngọc", "address": "Số 9, ngõ 110 Trần Duy Hưng, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 9, ngõ 110 Trần Duy Hưng, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Sen Smile", "address": "299 đường Nguyễn Khang, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "299 đường Nguyễn Khang, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Valis", "address": "Số 86 đường Nguyễn Chánh, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 86 đường Nguyễn Chánh, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Phẫu thuật thẩm mỹ Neva", "address": "Tầng 1, 2, 3, Số 87 đường Nguyễn Khang, phường Yên Hòa, Hà Nội", "description": "Phẫu thuật thẩm mỹ", "query": "Số 87 đường Nguyễn Khang, phường Yên Hòa, Hà Nội"}], "bvt": [{"category": "Bưu chính", "name": "247Express – Bưu cục Trung Kính", "address": "24 ngõ 224 Trung Kính, phường Yên Hòa, Hà Nội", "description": "Điểm gửi hàng 247Express.", "source": "https://247express.vn/tim-buu-cuc", "query": "24 ngõ 224 Trung Kính, phường Yên Hòa, Hà Nội"}, {"category": "Bưu chính", "name": "GHTK – Bưu cục Vũ Ngọc Phan", "address": "91 Nguyễn Ngọc Vũ, phường Yên Hòa, Hà Nội", "description": "Giao Hàng Tiết Kiệm. Tên bưu cục theo danh sách GHTK.", "source": "https://ghtk.vn/?postOffice=1", "query": "91 Nguyễn Ngọc Vũ, phường Yên Hòa, Hà Nội"}, {"category": "Bưu chính", "name": "Vietnam Post – Bưu cục Trung Hòa", "address": "50 Lưu Quang Vũ, phường Yên Hòa, Hà Nội", "description": "Địa chỉ theo danh sách của Hà Nội.", "source": "https://sovhtt.hanoi.gov.vn/wp-content/uploads/2025/04/cv-102-tb-ttpvhcctb-quy-trinh-dai-ly-dvc.pdf#page=11", "query": "50 Lưu Quang Vũ, phường Yên Hòa, Hà Nội"}, {"category": "Bưu chính", "name": "Viettel Post – Bưu cục Trung Hòa", "address": "Số 19, lô 13B Trung Yên 3, phường Yên Hòa, Hà Nội", "description": "Bưu cục Viettel Post, nhận bưu kiện UPS theo ủy quyền.", "source": "https://www.ups.com/vn/vi/locations", "query": "Số 19, lô 13B Trung Yên 3, phường Yên Hòa, Hà Nội"}, {"category": "Bưu chính", "name": "Viettel Post – Bưu cục Trung Yên", "address": "133 Trung Kính, phường Yên Hòa, Hà Nội", "description": "Bưu cục Viettel Post", "source": "https://viettelstore.vn/tin-tuc/buu-cuc-viettel-post-ha-noi", "query": "133 Trung Kính, phường Yên Hòa, Hà Nội"}, {"category": "Bưu chính", "name": "Viettel Post – Bưu cục Trần Duy Hưng", "address": "109 Trần Duy Hưng, phường Yên Hòa, Hà Nội", "description": "Bưu cục Viettel Post, nhận bưu kiện UPS theo ủy quyền.", "source": "https://www.ups.com/vn/vi/locations", "query": "109 Trần Duy Hưng, phường Yên Hòa, Hà Nội"}, {"category": "Bưu chính", "name": "Viettel Post – Bưu cục Yên Hòa", "address": "395 Nguyễn Khang, phường Yên Hòa, Hà Nội", "description": "Bưu cục Viettel Post", "source": "https://viettelstore.vn/tin-tuc/buu-cuc-viettel-post-ha-noi", "query": "395 Nguyễn Khang, phường Yên Hòa, Hà Nội"}, {"category": "Bán lẻ thiết bị", "name": "CellphoneS", "address": "48 Trần Duy Hưng, phường Yên Hòa, Hà Nội", "description": "Xác nhận dịch vụ SIM trước khi đến.", "source": "https://cellphones.com.vn/dia-chi-cua-hang/ha-noi", "query": "48 Trần Duy Hưng, phường Yên Hòa, Hà Nội"}, {"category": "Bán lẻ thiết bị", "name": "FPT Shop", "address": "61 Trần Duy Hưng, phường Yên Hòa, Hà Nội", "description": "Xác nhận dịch vụ SIM trước khi đến.", "source": "https://fptshop.com.vn/cua-hang/ha-noi/phuong-yen-hoa", "query": "61 Trần Duy Hưng, phường Yên Hòa, Hà Nội"}, {"category": "Bán lẻ thiết bị", "name": "FPT Shop", "address": "22 Nguyễn Khang, phường Yên Hòa, Hà Nội", "description": "Xác nhận dịch vụ SIM trước khi đến.", "source": "https://fptshop.com.vn/cua-hang/ha-noi/phuong-yen-hoa", "query": "22 Nguyễn Khang, phường Yên Hòa, Hà Nội"}, {"category": "Bán lẻ thiết bị", "name": "FPT Shop", "address": "Tòa nhà Housing, 299 Trung Kính, phường Yên Hòa, Hà Nội", "description": "Xác nhận dịch vụ SIM trước khi đến.", "source": "https://fptshop.com.vn/cua-hang/ha-noi/phuong-yen-hoa", "query": "Tòa nhà Housing, 299 Trung Kính, phường Yên Hòa, Hà Nội"}, {"category": "Bán lẻ thiết bị", "name": "HACOM", "address": "87 Trần Duy Hưng, phường Yên Hòa, Hà Nội", "description": "Showroom máy tính và thiết bị công nghệ", "source": "https://hacom.vn/showroom", "query": "87 Trần Duy Hưng, phường Yên Hòa, Hà Nội"}, {"category": "Bán lẻ thiết bị", "name": "Hoàng Hà Mobile", "address": "109 Trần Duy Hưng, phường Yên Hòa, Hà Nội", "description": "Xác nhận dịch vụ SIM trước khi đến.", "source": "https://hoanghamobile.com/109-tran-duy-hung-cau-giay-ha-noi", "query": "109 Trần Duy Hưng, phường Yên Hòa, Hà Nội"}, {"category": "Bán lẻ thiết bị", "name": "Điện máy XANH", "address": "83 Trần Duy Hưng, phường Yên Hòa, Hà Nội", "description": "Siêu thị điện máy", "source": "https://www.dienmayxanh.com/dien-may-so-83-duong-tran-duy-hung-phuong-yen-hoa-thanh-pho-ha-noi-viet-nam-id-10776", "query": "83 Trần Duy Hưng, phường Yên Hòa, Hà Nội"}, {"category": "Viễn thông", "name": "MobiFone", "address": "70 Trung Hòa, phường Yên Hòa, Hà Nội", "description": "Điểm giao dịch nhà mạng.", "source": "https://www.mobifone.vn/ho-tro-khach-hang/vi-tri-cua-hang", "query": "70 Trung Hòa, phường Yên Hòa, Hà Nội"}, {"category": "Viễn thông", "name": "VNPT – Điểm giao dịch Trung Kính", "address": "138 Trung Kính, phường Yên Hòa, Hà Nội", "description": "Điểm giao dịch nhà mạng.", "source": "https://hanoi.vnpt.com.vn/hoat-dong/tin-tuc/202604/48-cua-hang-giao-dich-vnpt-ha-noi-mo-cua-xuyen-le-304-15-phuc-vu-lien-tuc-khong-nghi-trua-60c0ad8/", "query": "138 Trung Kính, phường Yên Hòa, Hà Nội"}, {"category": "Viễn thông", "name": "Viettel Store", "address": "130 Trần Duy Hưng, phường Yên Hòa, Hà Nội", "description": "Bán SIM và thiết bị. Hỏi trước nếu cần cấp lại SIM.", "source": "https://viettelstore.vn/tin-tuc/uu-dai-mua-kem-phao-hoa-danh-cho-khach-hang-mua-sam-sim-so-dep-tai-viettel-store", "query": "130 Trần Duy Hưng, phường Yên Hòa, Hà Nội"}], "parks": [{"name": "Công viên Yên Hòa", "address": "Ngõ 46 phố Trần Kim Xuyến, phường Yên Hòa, Hà Nội", "description": "Khu vui chơi trẻ em và tập thể dục, gần phố Hạ Yên Quyết.", "source": "https://www.greensm.com/vn-vi/news/cong-vien-yen-hoa-ha-noi"}, {"name": "Vườn hoa Trung Yên", "address": "Khu đô thị Trung Yên, phường Yên Hòa, Hà Nội", "description": "Vị trí tìm theo tên và khu đô thị. Vui lòng kiểm tra ghim trước khi đi.", "source": "https://dauthau.asia/devprojects/Cai-tao-via-he-xung-quanh-truong-THCS-Trung-Hoa-TH-Trung-Hoa-MN-Trang-Do-vuon-hoa-Trung-Yen-he-pho-Tham-Tam-doan-tu-pho-Trung-Kinh-den-pho-Xuan-Quynh-he-pho-Hoc-Phi-tu-duong-Trung-Yen-8-den-pho-Xuan-Quynh-va-via-he-quanh-cac-o-dat-1C-1D-1E-1G-3A-3B-Khu-do-2742139.html"}]};
 function render(){if(!document.getElementById('yhLayout')){
-const st=document.createElement('style');st.id='yhLayout';st.textContent='@media(min-width:621px){#view .yhLocal .tile:last-child:nth-child(odd){grid-column:1/-1}}@media(min-width:621px){#view .yhLocal{grid-template-columns:repeat(2,minmax(0,1fr))!important}}#view #tiles{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr;gap:10px}#view #tiles .tile{min-width:0;height:auto;justify-content:flex-start;padding:16px 8px}#view #tiles .label{line-height:1.35;text-wrap:balance}#view #tiles .sub{line-height:1.35;text-wrap:balance}@media(min-width:860px){#view #tiles{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px}#view #tiles .tile{padding:20px 10px}}.yhReturnBar,.yhGrades{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:14px 0}.yhReturnBar{justify-content:space-between}.yhReturnBar a,.yhGrades button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #cce3e1;background:white;color:#08655f;font:650 14px system-ui;padding:0 11px;border-radius:13px;text-decoration:none;cursor:pointer}.yhReturnBar a:first-child{background:#dbf3ed;border-color:transparent}.yhGrades button[aria-pressed=true]{background:#08675e;color:white}.yhGrades button{border-radius:24px}.yhReturnBar+.pagehead{margin-top:6px}#mapArea{scroll-margin-top:90px}@media(max-width:620px){#view .yhLocal{grid-template-columns:1fr!important}#view .yhLocal .tile{display:grid;grid-template-columns:54px 1fr;text-align:left;min-height:0;gap:4px 12px;padding:15px}#view .yhLocal .iconbox{grid-row:1/3}#view .yhLocal .label,#view .yhLocal .sub{text-align:left;margin:0}}';document.head.append(st)}let k=location.hash.slice(1)||'home';const g=k.startsWith('guide/')?D.learning.find(x=>x.id===k.slice(6)):null;if(!byId(k)&&!['home','maps'].includes(k)&&!g)k='home';chosen=0;const v=$('#view');navigation(k);if(g){v.innerHTML=guide(g)}else if(k==='home'){v.innerHTML=home();$('#homeSearch').oninput=e=>{let rows=(e.target.value.trim()?sections:yhMenu).filter(s=>match(s.slice(1,3).join(' '),e.target.value));const q=e.target.value.trim();$('#tiles').innerHTML=rows.length?rows.map(tile).join(''):'<p class="empty">Không tìm thấy tiện ích phù hợp.</p>';const hits=q?YHSync.groups.flatMap(key=>filterList(D[key],q).map(x=>({key,x}))).slice(0,15):[];$('#homeResults').innerHTML=q?`<div class="card"><h3>Kết quả nội dung</h3>${hits.map(({key,x})=>`<p><a href="#${key==='learning'?'guide/'+esc(x.id):key}">${esc(x.title||x.name)}</a> <span class="small">· ${esc(byId(key)[1])}</span></p>`).join('')||'<p>Không tìm thấy nội dung.</p>'}</div>`:''}}else if(k==='local'){v.innerHTML=head(k,'Chọn nhóm địa điểm cần tra cứu.')+'<div class="tiles yhLocal">'+['schools','health','heritage','shopping','parks','bvt'].map(x=>tile(byId(x))).join('')+'</div>'}else if(k==='maps'){v.innerHTML=head('maps','Chọn loại địa điểm bạn muốn tìm.')+`<div class="tiles">${['support','heritage','shopping','schools','health','parks','bvt'].map(x=>tile(byId(x))).join('')}</div>`}else if(k==='bvt'){const yhBVT=[{"category":"Bưu chính","name":"247Express – Bưu cục Trung Kính","address":"24 ngõ 224 Trung Kính, phường Yên Hòa, Hà Nội","description":"Điểm gửi hàng 247Express.","source":"https://247express.vn/tim-buu-cuc","query":"24 ngõ 224 Trung Kính, phường Yên Hòa, Hà Nội"},{"category":"Bưu chính","name":"GHTK – Bưu cục Vũ Ngọc Phan","address":"91 Nguyễn Ngọc Vũ, phường Yên Hòa, Hà Nội","description":"Giao Hàng Tiết Kiệm. Tên bưu cục theo danh sách GHTK.","source":"https://ghtk.vn/?postOffice=1","query":"91 Nguyễn Ngọc Vũ, phường Yên Hòa, Hà Nội"},{"category":"Bưu chính","name":"Vietnam Post – Bưu cục Trung Hòa","address":"50 Lưu Quang Vũ, phường Yên Hòa, Hà Nội","description":"Địa chỉ theo danh sách của Hà Nội.","source":"https://sovhtt.hanoi.gov.vn/wp-content/uploads/2025/04/cv-102-tb-ttpvhcctb-quy-trinh-dai-ly-dvc.pdf#page=11","query":"50 Lưu Quang Vũ, phường Yên Hòa, Hà Nội"},{"category":"Bưu chính","name":"Viettel Post – Bưu cục Trung Hòa","address":"Số 19, lô 13B Trung Yên 3, phường Yên Hòa, Hà Nội","description":"Bưu cục Viettel Post, nhận bưu kiện UPS theo ủy quyền.","source":"https://www.ups.com/vn/vi/locations","query":"Số 19, lô 13B Trung Yên 3, phường Yên Hòa, Hà Nội"},{"category":"Bưu chính","name":"Viettel Post – Bưu cục Trung Yên","address":"133 Trung Kính, phường Yên Hòa, Hà Nội","description":"Bưu cục Viettel Post","source":"https://viettelstore.vn/tin-tuc/buu-cuc-viettel-post-ha-noi","query":"133 Trung Kính, phường Yên Hòa, Hà Nội"},{"category":"Bưu chính","name":"Viettel Post – Bưu cục Trần Duy Hưng","address":"109 Trần Duy Hưng, phường Yên Hòa, Hà Nội","description":"Bưu cục Viettel Post, nhận bưu kiện UPS theo ủy quyền.","source":"https://www.ups.com/vn/vi/locations","query":"109 Trần Duy Hưng, phường Yên Hòa, Hà Nội"},{"category":"Bưu chính","name":"Viettel Post – Bưu cục Yên Hòa","address":"395 Nguyễn Khang, phường Yên Hòa, Hà Nội","description":"Bưu cục Viettel Post","source":"https://viettelstore.vn/tin-tuc/buu-cuc-viettel-post-ha-noi","query":"395 Nguyễn Khang, phường Yên Hòa, Hà Nội"},{"category":"Bán lẻ thiết bị","name":"CellphoneS","address":"48 Trần Duy Hưng, phường Yên Hòa, Hà Nội","description":"Xác nhận dịch vụ SIM trước khi đến.","source":"https://cellphones.com.vn/dia-chi-cua-hang/ha-noi","query":"48 Trần Duy Hưng, phường Yên Hòa, Hà Nội"},{"category":"Bán lẻ thiết bị","name":"FPT Shop","address":"61 Trần Duy Hưng, phường Yên Hòa, Hà Nội","description":"Xác nhận dịch vụ SIM trước khi đến.","source":"https://fptshop.com.vn/cua-hang/ha-noi/phuong-yen-hoa","query":"61 Trần Duy Hưng, phường Yên Hòa, Hà Nội"},{"category":"Bán lẻ thiết bị","name":"FPT Shop","address":"22 Nguyễn Khang, phường Yên Hòa, Hà Nội","description":"Xác nhận dịch vụ SIM trước khi đến.","source":"https://fptshop.com.vn/cua-hang/ha-noi/phuong-yen-hoa","query":"22 Nguyễn Khang, phường Yên Hòa, Hà Nội"},{"category":"Bán lẻ thiết bị","name":"FPT Shop","address":"Tòa nhà Housing, 299 Trung Kính, phường Yên Hòa, Hà Nội","description":"Xác nhận dịch vụ SIM trước khi đến.","source":"https://fptshop.com.vn/cua-hang/ha-noi/phuong-yen-hoa","query":"Tòa nhà Housing, 299 Trung Kính, phường Yên Hòa, Hà Nội"},{"category":"Bán lẻ thiết bị","name":"HACOM","address":"87 Trần Duy Hưng, phường Yên Hòa, Hà Nội","description":"Showroom máy tính và thiết bị công nghệ","source":"https://hacom.vn/showroom","query":"87 Trần Duy Hưng, phường Yên Hòa, Hà Nội"},{"category":"Bán lẻ thiết bị","name":"Hoàng Hà Mobile","address":"109 Trần Duy Hưng, phường Yên Hòa, Hà Nội","description":"Xác nhận dịch vụ SIM trước khi đến.","source":"https://hoanghamobile.com/109-tran-duy-hung-cau-giay-ha-noi","query":"109 Trần Duy Hưng, phường Yên Hòa, Hà Nội"},{"category":"Bán lẻ thiết bị","name":"Điện máy XANH","address":"83 Trần Duy Hưng, phường Yên Hòa, Hà Nội","description":"Siêu thị điện máy","source":"https://www.dienmayxanh.com/dien-may-so-83-duong-tran-duy-hung-phuong-yen-hoa-thanh-pho-ha-noi-viet-nam-id-10776","query":"83 Trần Duy Hưng, phường Yên Hòa, Hà Nội"},{"category":"Viễn thông","name":"MobiFone","address":"70 Trung Hòa, phường Yên Hòa, Hà Nội","description":"Điểm giao dịch nhà mạng.","source":"https://www.mobifone.vn/ho-tro-khach-hang/vi-tri-cua-hang","query":"70 Trung Hòa, phường Yên Hòa, Hà Nội"},{"category":"Viễn thông","name":"VNPT – Điểm giao dịch Trung Kính","address":"138 Trung Kính, phường Yên Hòa, Hà Nội","description":"Điểm giao dịch nhà mạng.","source":"https://hanoi.vnpt.com.vn/hoat-dong/tin-tuc/202604/48-cua-hang-giao-dich-vnpt-ha-noi-mo-cua-xuyen-le-304-15-phuc-vu-lien-tuc-khong-nghi-trua-60c0ad8/","query":"138 Trung Kính, phường Yên Hòa, Hà Nội"},{"category":"Viễn thông","name":"Viettel Store","address":"130 Trần Duy Hưng, phường Yên Hòa, Hà Nội","description":"Bán SIM và thiết bị. Hỏi trước nếu cần cấp lại SIM.","source":"https://viettelstore.vn/tin-tuc/uu-dai-mua-kem-phao-hoa-danh-cho-khach-hang-mua-sam-sim-so-dep-tai-viettel-store","query":"130 Trần Duy Hưng, phường Yên Hòa, Hà Nội"}];v.innerHTML=mapsPage(k);const q=$('#listSearch'),bar=document.createElement('div');bar.className='yhGrades';q.placeholder='Nhà cung cấp, tên phố hoặc số nhà…';let selected='Tất cả';q.oninput=()=>{chosen=0;for(const b of bar.children)b.setAttribute('aria-pressed',String(selected===b.textContent));drawMap(k,yhBVT.filter(x=>(selected==='Tất cả'||selected===x.category)&&norm(q.value.trim()).split(/\s+/).every(t=>norm([x.name,x.category,x.address].join(' ')).includes(t))))};for(const t of ['Tất cả','Bưu chính','Viễn thông','Bán lẻ thiết bị']){let b=document.createElement('button');b.textContent=t;b.onclick=()=>{selected=t;q.oninput()};bar.append(b)}$('#mapArea').before(bar);q.oninput()}else if(k==='parks'){const yhParks=[{"name":"Công viên Yên Hòa","address":"Ngõ 46 phố Trần Kim Xuyến, phường Yên Hòa, Hà Nội","description":"Khu vui chơi trẻ em và tập thể dục, gần phố Hạ Yên Quyết.","source":"https://www.greensm.com/vn-vi/news/cong-vien-yen-hoa-ha-noi"},{"name":"Vườn hoa Trung Yên","address":"Khu đô thị Trung Yên, phường Yên Hòa, Hà Nội","description":"Vị trí tìm theo tên và khu đô thị. Vui lòng kiểm tra ghim trước khi đi.","source":"https://dauthau.asia/devprojects/Cai-tao-via-he-xung-quanh-truong-THCS-Trung-Hoa-TH-Trung-Hoa-MN-Trang-Do-vuon-hoa-Trung-Yen-he-pho-Tham-Tam-doan-tu-pho-Trung-Kinh-den-pho-Xuan-Quynh-he-pho-Hoc-Phi-tu-duong-Trung-Yen-8-den-pho-Xuan-Quynh-va-via-he-quanh-cac-o-dat-1C-1D-1E-1G-3A-3B-Khu-do-2742139.html"}];v.innerHTML=mapsPage(k);const q=$('#listSearch');q.placeholder='Tên công viên, vườn hoa hoặc tên phố…';q.setAttribute('aria-label',q.placeholder);q.oninput=()=>{chosen=0;drawMap(k,filterList(yhParks,q.value.trim()))};q.oninput()}else if(k==='health'){yhClinicList(v,[{"name": "Trạm Y tế phường Yên Hòa", "address": "Số 77, ngõ 189 Nguyễn Ngọc Vũ, phường Yên Hòa, Hà Nội", "description": "Trạm y tế", "source": "https://datafiles.hanoi.gov.vn/gov-hni/6778/FileDieuKienHoatDong/2026/1/13/13-1-2026%20%20Ti%C3%AAm%20ch%E1%BB%A7ng%20.pdf#page=25", "query": "Số 77, ngõ 189 Nguyễn Ngọc Vũ, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám đa khoa Đại học Phenikaa Hoàng Ngân", "address": "Tầng 1, 2, 3, số 167 phố Hoàng Ngân, phường Yên Hòa, Hà Nội", "description": "Phòng khám đa khoa", "source": "https://datafiles.hanoi.gov.vn/gov-hni/6778/FileDangKyHanhNghe/2026/1/28/2521%20Ph%C3%B2ng%20kh%C3%A1m%20%C4%91a%20khoa%20%C4%91%E1%BA%A1i%20h%E1%BB%8Dc%20Phenikaa%20Ho%C3%A0ng%20Ng%C3%A2n-%20Chi%20nh%C3%A1nh%20c%C3%B4ng%20ty%20c%E1%BB%95%20ph%E1%BA%A7n%20y%20h%E1%BB%8Dc%20V%C4%A9nh%20Thi%E1%BB%87n.pdf#page=1", "query": "số 167 phố Hoàng Ngân, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám đa khoa quốc tế Thu Cúc", "address": "Số 216 đường Trần Duy Hưng, phường Yên Hòa, Hà Nội", "description": "Phòng khám đa khoa", "source": "https://datafiles.hanoi.gov.vn/gov-hni/6778/FileDangKyHanhNghe/2026/3/16/3057%20PK%20Thu%20C%C3%BAc.pdf#page=1", "query": "Số 216 đường Trần Duy Hưng, phường Yên Hòa, Hà Nội"}, {"name": "Dr. Trường – Nha khoa Á Châu", "address": "Số 237 đường Nguyễn Ngọc Vũ, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 237 đường Nguyễn Ngọc Vũ, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Thành Thu", "address": "Tầng 1, số 142 phố Trung Kính, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "số 142 phố Trung Kính, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Imed Premium", "address": "Tầng 3, tòa nhà 125 phố Hoàng Ngân, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "tòa nhà 125 phố Hoàng Ngân, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Răng Hàm Mặt – 195 Hoa Bằng", "address": "Số 195, phố Hoa Bằng, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 195, phố Hoa Bằng, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Như Hải", "address": "Số 135, phố Trung Kính, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 135, phố Trung Kính, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Trung Kính", "address": "Số 121, phố Trung Kính, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 121, phố Trung Kính, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa ASEAN", "address": "Số 15A đường Nguyễn Khang, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 15A đường Nguyễn Khang, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Minh Thu", "address": "Số 92, phố Hoàng Ngân, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 92, phố Hoàng Ngân, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Oze", "address": "Số 150A đường Trần Duy Hưng, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 150A đường Trần Duy Hưng, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Việt Pháp – Trần Duy Hưng", "address": "Số 24 Trần Duy Hưng, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 24 Trần Duy Hưng, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Unidental Việt Nam", "address": "Số 215A Nguyễn Ngọc Vũ, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 215A Nguyễn Ngọc Vũ, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Việt", "address": "Tầng 1, lô số A12, khu giãn dân phường Yên Hòa, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "lô số A12, khu giãn dân phường Yên Hòa, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Như Hoa", "address": "Tầng 2, số 24 đường Trung Hòa, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "số 24 đường Trung Hòa, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Châu Á Thái Bình Dương", "address": "Tầng 1 số 106, đường Nguyễn Khang, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "số 106, đường Nguyễn Khang, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Bảo Minh", "address": "Số 163, phố Trung Kính, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 163, phố Trung Kính, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Aquacare Việt Nam", "address": "Số 173C Nguyễn Ngọc Vũ, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 173C Nguyễn Ngọc Vũ, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Lavita", "address": "Lô T1-10, tầng 1, tòa 34T, khu đô thị Trung Hòa – Nhân Chính, đường Hoàng Đạo Thúy, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Lô T1-10, tầng 1, tòa 34T, khu đô thị Trung Hòa – Nhân Chính, đường Hoàng Đạo Thúy, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa My Smile", "address": "Số 14, ngõ 171 đường Nguyễn Ngọc Vũ, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 14, ngõ 171 đường Nguyễn Ngọc Vũ, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Răng Hàm Mặt – 25A1 Trần Duy Hưng", "address": "Tầng 1, 2, số 25A1, đường Trần Duy Hưng, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "số 25A1, đường Trần Duy Hưng, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Việt Ý", "address": "Số 3H1, ngõ 20 Trần Kim Xuyến, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 3H1, ngõ 20 Trần Kim Xuyến, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Sản phụ khoa Chuyên Nghiệp", "address": "Số 43, đường Nguyễn Khang, phường Yên Hòa, Hà Nội", "description": "Sản phụ khoa", "query": "Số 43, đường Nguyễn Khang, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Da liễu – Trần Duy Hưng", "address": "Số 65, đường Trần Duy Hưng, phường Yên Hòa, Hà Nội", "description": "Da liễu", "query": "Số 65, đường Trần Duy Hưng, phường Yên Hòa, Hà Nội"}, {"name": "Phòng xét nghiệm Sàng lọc TS", "address": "Tầng 3, số 43 đường Nguyễn Khang, phường Yên Hòa, Hà Nội", "description": "Xét nghiệm", "query": "số 43 đường Nguyễn Khang, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Mắt Minh Anh", "address": "Tầng 1, tòa nhà 113, số 299 phố Trung Kính, phường Yên Hòa, Hà Nội", "description": "Mắt", "query": "tòa nhà 113, số 299 phố Trung Kính, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Phụ sản 37 Trần Kim Xuyến", "address": "Số 38, ngõ 37, phố Trần Kim Xuyến, phường Yên Hòa, Hà Nội", "description": "Sản phụ khoa", "query": "Số 38, ngõ 37, phố Trần Kim Xuyến, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Đông y Trần Gia", "address": "Số 12M1 đường Nguyễn Khang, phường Yên Hòa, Hà Nội", "description": "Y học cổ truyền", "query": "Số 12M1 đường Nguyễn Khang, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Miso", "address": "Số 291 đường Nguyễn Khang, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 291 đường Nguyễn Khang, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Mắt Bảo Châu", "address": "Ô 106, tầng 1, tòa CT4 Vimeco, đường Nguyễn Chánh, phường Yên Hòa, Hà Nội", "description": "Mắt", "query": "Ô 106, tầng 1, tòa CT4 Vimeco, đường Nguyễn Chánh, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Nội tổng hợp Galant", "address": "Tầng 2, số 15, ngõ 143 Trung Kính, phường Yên Hòa, Hà Nội", "description": "Nội khoa", "query": "số 15, ngõ 143 Trung Kính, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Suri", "address": "Số 176 phố Hoàng Ngân, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 176 phố Hoàng Ngân, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Răng Hàm Mặt – Parkway TDH", "address": "Tầng 1-4 số 204 đường Trần Duy Hưng, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "số 204 đường Trần Duy Hưng, phường Yên Hòa, Hà Nội"}, {"name": "Phòng xét nghiệm công nghệ cao Health Care VN", "address": "Tầng 3–4, số 38-M2, khu đô thị Yên Hòa, phường Yên Hòa, Hà Nội", "description": "Xét nghiệm", "query": "số 38-M2, khu đô thị Yên Hòa, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Gia Đình", "address": "Căn 11-B, khu nhà ở thấp tầng tại ô đất A10, KĐT Nam Trung Yên, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Căn 11-B, khu nhà ở thấp tầng tại ô đất A10, KĐT Nam Trung Yên, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Răng Hàm Mặt – 95 Trung Hòa", "address": "Tầng 1, 2, 3 số 95 phố Trung Hòa, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "số 95 phố Trung Hòa, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Wesmile", "address": "Số 41, phố Đỗ Quang, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 41, phố Đỗ Quang, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Việt Pháp – Vũ Phạm Hàm", "address": "Số 74 phố Vũ Phạm Hàm, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 74 phố Vũ Phạm Hàm, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Răng Hàm Mặt Nguyễn Hữu Duy", "address": "Số 45, ngõ 59, phố Nguyễn Bá Khoản, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 45, ngõ 59, phố Nguyễn Bá Khoản, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Nội tim mạch Thái Việt", "address": "Tầng 4, số 233 phố Yên Hòa, phường Yên Hòa, Hà Nội", "description": "Nội khoa", "query": "số 233 phố Yên Hòa, phường Yên Hòa, Hà Nội"}, {"name": "Phòng X-quang Răng Hàm Mặt", "address": "Tầng 1, số 1, ngõ 88 phố Trung Kính, phường Yên Hòa, Hà Nội", "description": "X-quang răng", "query": "số 1, ngõ 88 phố Trung Kính, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Răng Hàm Mặt Đại học Phenikaa", "address": "Tầng 4, số 167 phố Hoàng Ngân, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "số 167 phố Hoàng Ngân, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Quốc tế Bảo Ngọc", "address": "Số 9, ngõ 110 Trần Duy Hưng, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 9, ngõ 110 Trần Duy Hưng, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Sen Smile", "address": "299 đường Nguyễn Khang, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "299 đường Nguyễn Khang, phường Yên Hòa, Hà Nội"}, {"name": "Nha khoa Valis", "address": "Số 86 đường Nguyễn Chánh, phường Yên Hòa, Hà Nội", "description": "Răng Hàm Mặt", "query": "Số 86 đường Nguyễn Chánh, phường Yên Hòa, Hà Nội"}, {"name": "Phòng khám Phẫu thuật thẩm mỹ Neva", "address": "Tầng 1, 2, 3, Số 87 đường Nguyễn Khang, phường Yên Hòa, Hà Nội", "description": "Phẫu thuật thẩm mỹ", "query": "Số 87 đường Nguyễn Khang, phường Yên Hòa, Hà Nội"}])}else if(k==='schools'){yhSchoolList(v,[{"name":"Trường Mầm non Yên Hòa – Điểm trường chính","description":"Trước sắp xếp: Trường Mầm non Yên Hòa","address":"Số 106 phố Hạ Yên Quyết","query":"Số 106 phố Hạ Yên Quyết, phường Yên Hòa, Hà Nội","level":"0","alias":"MN"},{"name":"Trường Mầm non Yên Hòa – Phân hiệu 1","description":"Trước sắp xếp: Trường Mầm non Sơn Ca","address":"Số 9, ngõ 48 đường Nguyễn Chánh","query":"Số 9, ngõ 48 đường Nguyễn Chánh, phường Yên Hòa, Hà Nội","level":"0","alias":"MN"},{"name":"Trường Mầm non Yên Hòa – Phân hiệu 2","description":"Trước sắp xếp: Trường Mầm non Nam Trung Yên","address":"Số 24 phố Đinh Núp","query":"Số 24 phố Đinh Núp, phường Yên Hòa, Hà Nội","level":"0","alias":"MN"},{"name":"Trường Mầm non Bình Minh – Điểm trường chính","description":"Trước sắp xếp: Trường Mầm non Bình Minh","address":"Số 3 phố Nguyễn Xuân Nham","query":"Số 3 phố Nguyễn Xuân Nham, phường Yên Hòa, Hà Nội","level":"0","alias":"MN"},{"name":"Trường Mầm non Bình Minh – Phân hiệu","description":"Trước sắp xếp: Trường Mầm non Tuổi Thơ","address":"Số 16 phố Đinh Núp","query":"Số 16 phố Đinh Núp, phường Yên Hòa, Hà Nội","level":"0","alias":"MN"},{"name":"Trường Mầm non Trung Hòa – Điểm trường chính","description":"Trước sắp xếp: Trường Mầm non Hoa Sen","address":"Số 3 phố Nguyễn Xuân Linh","query":"Số 3 phố Nguyễn Xuân Linh, phường Yên Hòa, Hà Nội","level":"0","alias":"MN"},{"name":"Trường Mầm non Trung Hòa – Phân hiệu","description":"Trước sắp xếp: Trường Mầm non Trung Hòa","address":"Số 5 ngõ 37 phố Nguyễn Thị Định","query":"Số 5 ngõ 37 phố Nguyễn Thị Định, phường Yên Hòa, Hà Nội","level":"0","alias":"MN"},{"name":"Trường Mầm non Lý Thái Tổ – Cơ sở 1","description":"","address":"38, ngõ 23 Đỗ Quang","query":"38, ngõ 23 Đỗ Quang, phường Yên Hòa, Hà Nội","level":"0","alias":"MN"},{"name":"Trường Mầm non Lý Thái Tổ – Cơ sở 2","description":"","address":"2 Nguyễn Thị Thập","query":"2 Nguyễn Thị Thập, phường Yên Hòa, Hà Nội","level":"0","alias":"MN"},{"name":"Trường Tiểu học Yên Hòa – Điểm trường chính","description":"Trước sắp xếp: Trường Tiểu học Nam Trung Yên","address":"Số 1 phố Nguyễn Quốc Trị","query":"Số 1 phố Nguyễn Quốc Trị, phường Yên Hòa, Hà Nội","level":"1","alias":"TH"},{"name":"Trường Tiểu học Yên Hòa – Phân hiệu","description":"Trước sắp xếp: Trường Tiểu học Yên Hòa","address":"Số 108 phố Hạ Yên Quyết","query":"Số 108 phố Hạ Yên Quyết, phường Yên Hòa, Hà Nội","level":"1","alias":"TH"},{"name":"Trường Tiểu học Trung Hòa – Điểm trường chính","description":"Trước sắp xếp: Trường Tiểu học Trung Yên","address":"Số 96 đường Nguyễn Chánh","query":"Số 96 đường Nguyễn Chánh, phường Yên Hòa, Hà Nội","level":"1","alias":"TH"},{"name":"Trường Tiểu học Trung Hòa – Phân hiệu","description":"Trước sắp xếp: Trường Tiểu học Trung Hòa","address":"Số 1 ngõ 22 phố Trung Kính","query":"Số 1 ngõ 22 phố Trung Kính, phường Yên Hòa, Hà Nội","level":"1","alias":"TH"},{"name":"Trường Tiểu học Nguyễn Viết Xuân","description":"","address":"2/15, ngõ 193 Trung Kính","query":"2/15, ngõ 193 Trung Kính, phường Yên Hòa, Hà Nội","level":"1","alias":"TH"},{"name":"Trường Tiểu học Nguyễn Siêu","description":"","address":"38 Nguyễn Xuân Nham","query":"38 Nguyễn Xuân Nham, phường Yên Hòa, Hà Nội","level":"1","alias":"TH"},{"name":"Trường Tiểu học Lý Thái Tổ","description":"","address":"56 Nguyễn Thị Định","query":"56 Nguyễn Thị Định, phường Yên Hòa, Hà Nội","level":"1","alias":"TH"},{"name":"Trường THCS Yên Hòa – Điểm trường chính","description":"Trước sắp xếp: Trường THCS Yên Hòa","address":"Số 226 phố Trung Kính","query":"Số 226 phố Trung Kính, phường Yên Hòa, Hà Nội","level":"2","alias":"trung học cơ sở"},{"name":"Trường THCS Yên Hòa – Phân hiệu","description":"Trước sắp xếp: Trường THCS Nguyễn Như Uyên","address":"Số 1 phố Nguyễn Xuân Nham","query":"Số 1 phố Nguyễn Xuân Nham, phường Yên Hòa, Hà Nội","level":"2","alias":"trung học cơ sở"},{"name":"Trường THCS Trung Hòa – Điểm trường chính","description":"Trước sắp xếp: Trường THCS Trung Hòa","address":"Số 3 ngõ 22 phố Trung Kính","query":"Số 3 ngõ 22 phố Trung Kính, phường Yên Hòa, Hà Nội","level":"2","alias":"trung học cơ sở"},{"name":"Trường THCS Trung Hòa – Phân hiệu","description":"Trước sắp xếp: Trường THCS Nam Trung Yên","address":"Số 11 phố Nguyễn Quốc Trị","query":"Số 11 phố Nguyễn Quốc Trị, phường Yên Hòa, Hà Nội","level":"2","alias":"trung học cơ sở"},{"name":"Trường THCS Trần Duy Hưng","description":"","address":"5 Nguyễn Xuân Linh","query":"5 Nguyễn Xuân Linh, phường Yên Hòa, Hà Nội","level":"2","alias":"trung học cơ sở"},{"name":"Trường THCS Cầu Giấy","description":"","address":"9 Nguyễn Xuân Nham","query":"9 Nguyễn Xuân Nham, phường Yên Hòa, Hà Nội","level":"2","alias":"trung học cơ sở"},{"name":"Trường THCS và THPT Nguyễn Siêu","description":"","address":"35 Mạc Thái Tổ","query":"35 Mạc Thái Tổ, phường Yên Hòa, Hà Nội","level":"23","alias":"trung học cơ sở trung học phổ thông"},{"name":"Trường THPT Yên Hòa","description":"","address":"Ngõ 251 Nguyễn Khang","query":"Ngõ 251 Nguyễn Khang, phường Yên Hòa, Hà Nội","level":"3","alias":"trung học phổ thông"},{"name":"Trường THPT chuyên Hà Nội – Amsterdam","description":"","address":"1 Hoàng Minh Giám","query":"1 Hoàng Minh Giám, phường Yên Hòa, Hà Nội","level":"3","alias":"trung học phổ thông"},{"name":"Trường THPT Lương Văn Can","description":"","address":"Lô NT1, Khu đô thị Nam Trung Yên","query":"Lô NT1, Khu đô thị Nam Trung Yên, phường Yên Hòa, Hà Nội","level":"3","alias":"trung học phổ thông"},{"name":"Trường THPT Lý Thái Tổ","description":"","address":"165 Hoàng Ngân","query":"165 Hoàng Ngân, phường Yên Hòa, Hà Nội","level":"3","alias":"trung học phổ thông"}])}else if(k==='support'){supportPage(v);return}else if(['heritage','shopping'].includes(k)){v.innerHTML=mapsPage(k);drawMap(k,D[k]);$('#listSearch').oninput=e=>{chosen=0;drawMap(k,filterList(D[k],e.target.value))}}else if(k==='contact'){v.innerHTML=contact()}else if(k==='learning'){v.innerHTML=learning();v.querySelector('#list').insertAdjacentHTML('beforebegin','<a href="./luyen-tap.html?v=2" style="display:block;background:#07695f;color:white;padding:16px 20px;border-radius:16px;margin:14px 0;text-decoration:none"><strong>Thi thử đánh giá năng lực số →</strong><br><span style="font-size:14px">Chọn từ 10 đến 60 câu · Xem kết quả và giải thích</span></a>');const draw=q=>{$('#list').innerHTML=filterList(D.learning,q).map(x=>`<article class="card"><span class="meta">${esc(x.tag)}</span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><a class="primary" href="#guide/${esc(x.id)}">Đọc hướng dẫn →</a></article>`).join('')||'<p class="empty">Không tìm thấy học liệu.</p>'};draw('');$('#listSearch').oninput=e=>draw(e.target.value)}else if(k==='dvc'){v.innerHTML=head(k,'Truy cập hệ thống dịch vụ công quốc gia.')+ext(D.dvc,'Mở Cổng Dịch vụ công Quốc gia','primary')}else{const desc={news:'Tối đa 10 tin mới nhất từ Trang thông tin điện tử phường Yên Hòa.',business:'Thông tin và đường dẫn hỗ trợ hộ kinh doanh, doanh nghiệp.',policy:'Tra cứu thông tin và văn bản từ các nguồn chính thức.'};v.innerHTML=head(k,desc[k])+(k==='news'?newsUpdated():'')/*YH_FILES_START*/+(k==='business'?"<section id=\"yhkd\"><style>\n#yhkd{color:#153946;font:16px/1.45 system-ui;margin:18px auto 28px}#yhkd h2{font-size:22px;color:white;background:linear-gradient(100deg,#09596e,#087d71);padding:20px 16px;border-radius:18px;margin:0}\n#yhkd h3{font-size:16px;color:#075f56;margin:21px 0 9px}\n#yhkd a,#yhkd summary{font:650 16px/1.4 system-ui;color:#163c49;display:flex;align-items:center;gap:12px;padding:14px 12px;background:white;border:1px solid #dce9e9;border-radius:16px;cursor:pointer;text-decoration:none;margin-bottom:8px}\n#yhkd a:after,#yhkd summary:after{content:'↗';margin-left:auto;color:#087267;font-size:20px}\n#yhkd summary:after{content:'＋'}#yhkd details[open] summary:after{content:'−'}\n#yhkd a:hover,#yhkd summary:hover{background:#eaf8f4}\n#yhkd i{background:#e3f5ef;padding:8px;border-radius:12px;color:#066e65;display:flex}\n#yhkd small{display:block;font:400 13px/1.4 system-ui;color:#526977;margin-top:3px}\n#yhkd p{margin:10px 14px 18px}#yhkd summary::-webkit-details-marker{display:none}\n#yhkd button{cursor:pointer;border:none;font:600 16px/1.4 system-ui;color:#075e59;background:#e3f5ef;padding:13px;border-radius:14px;text-align:left;margin:0}\n#yhkd .wide{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}\n#yhkd dialog{box-sizing:border-box;position:fixed;inset:0;width:min(540px,100%);max-width:100%;max-height:95dvh;margin:auto;border:0;border-radius:22px;background:#f2f7f8;padding:16px;color:#163c49;overflow:auto;overscroll-behavior:contain}\n#yhkd dialog::backdrop{background:#0a303bc4}\n#yhkd dialog h2{font-size:20px;margin:12px 0}\n#yhkd .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}\n#yhkd .grid a{display:block;margin:0;padding:13px;font-size:15px}\n#yhkd .grid a:after{display:none}#yhkd .grid span{display:block;font-size:23px;margin-bottom:5px}\n#yhkd input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #a9c6c8;border-radius:12px;font:16px system-ui;margin:6px 0 14px}\n#yhkd ol{padding-left:30px}#yhkd li{margin-bottom:9px;padding-right:10px}\n#yhkd .info{font-size:14px;color:#496572;margin:10px 0}\n#yhkd details{margin-bottom:10px}#yhkd summary{list-style:none}\n#yhkd .files{background:#e6f6f1;border-color:#bee1d6}\n@media(max-width:550px){#yhkd dialog{height:100dvh;max-height:100dvh;border-radius:0}}\n#yhkd .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 14px}#yhkd .quick>button{display:flex;align-items:center;flex-direction:column;gap:9px;text-align:center;background:#e1f4ef;padding:15px 3px;font-size:14px}#yhkd .quick>button:nth-of-type(2){background:#e5edfd;color:#245493}#yhkd .quick>button:nth-of-type(3){background:#fff0d9;color:#854814}#yhkd .quick svg{width:29px;height:29px}#yhkd textarea{width:100%;box-sizing:border-box;border:1px solid #afcbcd;border-radius:12px;padding:12px;font:16px system-ui;margin:8px 0}#yhkd canvas{width:100%;margin-top:12px;border-radius:12px}#yhkd output{display:block;padding:12px 0;color:#965009}#yhkd button.save{background:#056e62;color:white}#yhkd .actions27{display:flex;flex-wrap:wrap;gap:8px}#yhkd button:hover{filter:brightness(.95)}#yhkd .quick dialog{text-align:left}</style><h2>Hôm nay bạn cần hỗ trợ gì?</h2><h3>Đăng ký và thuế</h3><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://dichvucong.gov.vn/tim-kiem-thu-tuc-hanh-chinh?formalityId=019d2bfb-d76d-737f-81b9-69258b07240b&amp;province=019bad30-cd82-76ed-b1cc-14070f806e01&amp;ministry=&amp;ward=019bad30-cd82-76ed-b1cc-4feb3f687c30&amp;searchType=PROVINCE&amp;commune=WARD&amp;provinceCode=01&amp;wardCode=00175\"><i><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 10l2-7h14l2 7H3zm2 0v11h14V10m-9 11v-7h4v7\"/></svg></i><span>Đăng ký thành lập hộ kinh doanh<small>UBND phường Yên Hòa · Cổng Dịch vụ công Quốc gia</small></span></a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://dangkykinhdoanh.gov.vn/vn/Pages/Huongdandangkydoanhnghiep.aspx\"><i><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 21V3h12v18M16 9h4v12H2M8 7h4M8 11h4M8 15h4\"/></svg></i><span>Chuyển hộ kinh doanh thành doanh nghiệp<small>Tra hồ sơ theo loại hình doanh nghiệp</small></span></a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://dichvucong.gdt.gov.vn/\"><i><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 9l9-6 9 6H3zm3 3v6m6-6v6m6-6v6M3 21h18\"/></svg></i><span>Kê khai và nộp thuế<small>Dịch vụ công Thuế</small></span></a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://hoadondientu.gdt.gov.vn/\"><i><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 3h14v18l-4-2-3 2-3-2-4 2zM9 8h6m-6 5h4\"/></svg></i><span>Tra cứu hóa đơn điện tử<small>Cổng hóa đơn điện tử của Cục Thuế</small></span></a><h3>Kinh doanh trên môi trường số</h3><div class=\"quick\"><button type=\"button\" onclick=\"this.nextElementSibling.showModal()\"><svg viewBox=\"0 0 24 24\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.7\" stroke-linejoin=\"round\"><path d=\"M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM13 13h4v4h4v4m-8 0v-4m8-4v1\"/></svg>Tạo mã QR</button><dialog aria-label=\"Tạo mã QR\" data-mode=\"qr\" oninput=\"this.querySelector('canvas').hidden=true;this.querySelector('output').textContent=''\"><button onclick=\"this.closest('dialog').close()\">← Quay lại</button><h2>Tạo mã QR</h2><p class=\"info\">Dán liên kết thực đơn, gian hàng hoặc vị trí Google Maps. Kiểm tra quyền xem trước khi in.</p><label>Tên cơ sở<input autocomplete=\"off\" name=\"name\" maxlength=\"480\" placeholder=\"Nhập tên cửa hàng\"></label><label>Liên kết công khai<input autocomplete=\"off\" name=\"url\" maxlength=\"480\" placeholder=\"https://…\"></label><div class=\"actions27\"><button onclick=\"window.yhMake(this)\">Xem trước</button><button class=\"save\" onclick=\"window.yhMake(this,true)\">Lưu ảnh PNG</button></div><output role=\"status\"></output><canvas hidden></canvas><p class=\"info\">Thông tin chỉ được xử lý trên thiết bị. Ảnh không tự đăng lên ứng dụng.</p></dialog><button type=\"button\" onclick=\"this.nextElementSibling.showModal()\"><svg viewBox=\"0 0 24 24\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.7\" stroke-linejoin=\"round\"><path d=\"M2 5h20v14H2zM5 15q3-5 6 0m-1-5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M14 10h5m-5 4h4\"/></svg>Danh thiếp</button><dialog aria-label=\"Danh thiếp\" data-mode=\"card\" oninput=\"this.querySelector('canvas').hidden=true;this.querySelector('output').textContent=''\"><button onclick=\"this.closest('dialog').close()\">← Quay lại</button><h2>Danh thiếp</h2><p class=\"info\">Chỉ nhập thông tin bạn muốn chia sẻ với khách hàng.</p><label>Tên cơ sở<input autocomplete=\"off\" name=\"name\" maxlength=\"480\" placeholder=\"Nhập tên cửa hàng\"></label><label>Sản phẩm, dịch vụ<input autocomplete=\"off\" name=\"service\" maxlength=\"480\" placeholder=\"Ví dụ: May đo\"></label><label>Điện thoại kinh doanh<input autocomplete=\"off\" name=\"phone\" maxlength=\"480\" placeholder=\"Số liên hệ công khai\"></label><label>Địa chỉ<input autocomplete=\"off\" name=\"address\" maxlength=\"480\" placeholder=\"Tên phố, phường\"></label><label>Giờ mở cửa<input autocomplete=\"off\" name=\"hours\" maxlength=\"480\" placeholder=\"Ví dụ: 8h – 20h\"></label><div class=\"actions27\"><button onclick=\"window.yhMake(this)\">Xem trước</button><button class=\"save\" onclick=\"window.yhMake(this,true)\">Lưu ảnh PNG</button></div><output role=\"status\"></output><canvas hidden></canvas><p class=\"info\">Thông tin chỉ được xử lý trên thiết bị. Ảnh không tự đăng lên ứng dụng.</p></dialog><button type=\"button\" onclick=\"this.nextElementSibling.showModal()\"><svg viewBox=\"0 0 24 24\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.7\" stroke-linejoin=\"round\"><path d=\"M5 3h14v18H5zM8 8h8M8 12h8M8 16h5\"/></svg>Bảng giá</button><dialog aria-label=\"Bảng giá\" data-mode=\"price\" oninput=\"this.querySelector('canvas').hidden=true;this.querySelector('output').textContent=''\"><button onclick=\"this.closest('dialog').close()\">← Quay lại</button><h2>Bảng giá</h2><p class=\"info\">Dùng dấu | để ngăn tên và giá. Có thể nhập tối đa 12 dòng.</p><label>Tên cơ sở<input autocomplete=\"off\" name=\"name\" maxlength=\"480\" placeholder=\"Nhập tên cửa hàng\"></label><label>Mỗi dòng một món hoặc dịch vụ<textarea name=\"prices\" rows=\"5\" placeholder=\"Cà phê | 25.000 đ&#10;Trà sen | 30.000 đ\"></textarea></label><div class=\"actions27\"><button onclick=\"window.yhMake(this)\">Xem trước</button><button class=\"save\" onclick=\"window.yhMake(this,true)\">Lưu ảnh PNG</button></div><output role=\"status\"></output><canvas hidden></canvas><p class=\"info\">Thông tin chỉ được xử lý trên thiết bị. Ảnh không tự đăng lên ứng dụng.</p></dialog></div><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://support.google.com/business/answer/2911778?hl=vi\"><i><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 22S4 15 4 10a8 8 0 1 1 16 0c0 5-8 12-8 12ZM15 10a3 3 0 1 0-6 0 3 3 0 1 0 6 0\"/></svg></i><span>Đưa cửa hàng lên Google Maps<small>Thêm địa điểm hoặc nhận quyền quản lý</small></span></a><details><summary>Hướng dẫn mở gian hàng trực tuyến trên sàn thương mại điện tử</summary>\n<ol><li><strong>Chọn sàn.</strong> Mở trang dành cho nhà bán hàng bên dưới. Chọn đăng ký và xác thực số điện thoại hoặc email của bạn.</li>\n<li><strong>Chọn loại người bán.</strong> Chọn cá nhân, hộ kinh doanh hoặc doanh nghiệp theo lựa chọn của sàn và tư cách thực tế. Đọc điều kiện, phí và quy định về mặt hàng.</li>\n<li><strong>Xác minh thông tin.</strong> Chuẩn bị giấy tờ theo yêu cầu trên sàn. Chỉ tải lên trang chính thức của sàn. Không gửi giấy tờ hay mã OTP qua tin nhắn cho người hỗ trợ.</li>\n<li><strong>Thiết lập gian hàng.</strong> Điền tên, địa chỉ lấy và trả hàng, tài khoản nhận tiền. Gửi xét duyệt theo hướng dẫn.</li>\n<li><strong>Đăng sản phẩm đầu tiên.</strong> Chọn ngành hàng, thêm ảnh thật, nguồn gốc, giá, tồn kho và thông tin vận chuyển. Kiểm tra giấy tờ riêng của ngành hàng trước khi đăng.</li>\n<li><strong>Kiểm tra gian hàng.</strong> Khi được duyệt, xem thử như người mua và kiểm tra giá, phí giao hàng, chính sách đổi trả.</li></ol>\n<p class=\"info\">Hai sàn tham khảo. Thứ tự thao tác có thể khác nhau.</p>\n<a href=\"https://sellercenter.lazada.vn/\" target=\"_blank\" rel=\"noopener noreferrer\">Lazada • Trung tâm bán hàng</a>\n<a href=\"https://seller-vn.tiktok.com/account/register?channel=global_portal\" target=\"_blank\" rel=\"noopener noreferrer\">TikTok Shop • Đăng ký bán hàng</a></details>\n<h3>An toàn thực phẩm</h3><a href='./an-toan-thuc-pham.html'><span>Sổ tay An toàn thực phẩm<small>Ký cam kết, xin cấp giấy và tự công bố sản phẩm</small></span></a><h3>Chương trình hỗ trợ</h3><details><summary>Tài liệu chương trình, chính sách hỗ trợ</summary><p>Chưa có thư mục tài liệu công khai. Bạn có thể xem thông tin trên cổng hỗ trợ Hà Nội bên dưới.</p></details><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.hotrodoanhnghiep.hanoi.gov.vn/\"><i><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 9l10-6 10 6-10 6zM6 12v6q6 4 12 0v-6M22 9v8\"/></svg></i><span>Tìm lớp tập huấn và chính sách hỗ trợ<small>Cổng hỗ trợ doanh nghiệp Hà Nội</small></span></a><h3>Khám phá địa phương</h3>\n<button type=\"button\" class=\"wide\" onclick=\"this.nextElementSibling.showModal()\"><span>Tìm cơ sở kinh doanh dịch vụ<small>Chọn loại hình và tuyến phố</small></span>→</button>\n<dialog aria-labelledby=\"yhfind\"><button type=\"button\" onclick=\"this.closest('dialog').close()\">← Quay lại</button>\n<h2 id=\"yhfind\">Tìm cơ sở kinh doanh dịch vụ</h2>\n<label>Tên phố (không bắt buộc)<input type=\"search\" maxlength=\"90\" placeholder=\"Ví dụ: Trung Kính\" oninput=\"for(const a of this.closest('dialog').querySelectorAll('a'))a.href='https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent([a.dataset.q,this.value.trim(),'phường Yên Hòa','Hà Nội'].filter(Boolean).join(', '))\"></label>\n<div class=\"grid\"><a target=\"_blank\" rel=\"noopener noreferrer\" data-q=\"Nhà hàng quán ăn\" href=\"https://www.google.com/maps/search/?api=1&amp;query=Nh%C3%A0%20h%C3%A0ng%20qu%C3%A1n%20%C4%83n%2C%20ph%C6%B0%E1%BB%9Dng%20Y%C3%AAn%20H%C3%B2a%2C%20H%C3%A0%20N%E1%BB%99i\"><span aria-hidden=\"true\">🍜</span>Ăn uống</a><a target=\"_blank\" rel=\"noopener noreferrer\" data-q=\"Quán cà phê\" href=\"https://www.google.com/maps/search/?api=1&amp;query=Qu%C3%A1n%20c%C3%A0%20ph%C3%AA%2C%20ph%C6%B0%E1%BB%9Dng%20Y%C3%AAn%20H%C3%B2a%2C%20H%C3%A0%20N%E1%BB%99i\"><span aria-hidden=\"true\">☕</span>Cà phê, đồ uống</a><a target=\"_blank\" rel=\"noopener noreferrer\" data-q=\"Địa điểm vui chơi giải trí\" href=\"https://www.google.com/maps/search/?api=1&amp;query=%C4%90%E1%BB%8Ba%20%C4%91i%E1%BB%83m%20vui%20ch%C6%A1i%20gi%E1%BA%A3i%20tr%C3%AD%2C%20ph%C6%B0%E1%BB%9Dng%20Y%C3%AAn%20H%C3%B2a%2C%20H%C3%A0%20N%E1%BB%99i\"><span aria-hidden=\"true\">🎬</span>Giải trí</a><a target=\"_blank\" rel=\"noopener noreferrer\" data-q=\"Cửa hàng mua sắm\" href=\"https://www.google.com/maps/search/?api=1&amp;query=C%E1%BB%ADa%20h%C3%A0ng%20mua%20s%E1%BA%AFm%2C%20ph%C6%B0%E1%BB%9Dng%20Y%C3%AAn%20H%C3%B2a%2C%20H%C3%A0%20N%E1%BB%99i\"><span aria-hidden=\"true\">🛍️</span>Mua sắm</a><a target=\"_blank\" rel=\"noopener noreferrer\" data-q=\"Nhà thuốc\" href=\"https://www.google.com/maps/search/?api=1&amp;query=Nh%C3%A0%20thu%E1%BB%91c%2C%20ph%C6%B0%E1%BB%9Dng%20Y%C3%AAn%20H%C3%B2a%2C%20H%C3%A0%20N%E1%BB%99i\"><span aria-hidden=\"true\">💊</span>Nhà thuốc</a><a target=\"_blank\" rel=\"noopener noreferrer\" data-q=\"Phòng khám\" href=\"https://www.google.com/maps/search/?api=1&amp;query=Ph%C3%B2ng%20kh%C3%A1m%2C%20ph%C6%B0%E1%BB%9Dng%20Y%C3%AAn%20H%C3%B2a%2C%20H%C3%A0%20N%E1%BB%99i\"><span aria-hidden=\"true\">🏥</span>Phòng khám</a><a target=\"_blank\" rel=\"noopener noreferrer\" data-q=\"Salon tóc và spa\" href=\"https://www.google.com/maps/search/?api=1&amp;query=Salon%20t%C3%B3c%20v%C3%A0%20spa%2C%20ph%C6%B0%E1%BB%9Dng%20Y%C3%AAn%20H%C3%B2a%2C%20H%C3%A0%20N%E1%BB%99i\"><span aria-hidden=\"true\">✂️</span>Làm đẹp</a><a target=\"_blank\" rel=\"noopener noreferrer\" data-q=\"Phòng tập thể thao\" href=\"https://www.google.com/maps/search/?api=1&amp;query=Ph%C3%B2ng%20t%E1%BA%ADp%20th%E1%BB%83%20thao%2C%20ph%C6%B0%E1%BB%9Dng%20Y%C3%AAn%20H%C3%B2a%2C%20H%C3%A0%20N%E1%BB%99i\"><span aria-hidden=\"true\">🏋️</span>Thể thao</a><a target=\"_blank\" rel=\"noopener noreferrer\" data-q=\"Dịch vụ sửa chữa\" href=\"https://www.google.com/maps/search/?api=1&amp;query=D%E1%BB%8Bch%20v%E1%BB%A5%20s%E1%BB%ADa%20ch%E1%BB%AFa%2C%20ph%C6%B0%E1%BB%9Dng%20Y%C3%AAn%20H%C3%B2a%2C%20H%C3%A0%20N%E1%BB%99i\"><span aria-hidden=\"true\">🔧</span>Sửa chữa</a><a target=\"_blank\" rel=\"noopener noreferrer\" data-q=\"In ấn photocopy\" href=\"https://www.google.com/maps/search/?api=1&amp;query=In%20%E1%BA%A5n%20photocopy%2C%20ph%C6%B0%E1%BB%9Dng%20Y%C3%AAn%20H%C3%B2a%2C%20H%C3%A0%20N%E1%BB%99i\"><span aria-hidden=\"true\">🖨️</span>In ấn</a><a target=\"_blank\" rel=\"noopener noreferrer\" data-q=\"Khách sạn\" href=\"https://www.google.com/maps/search/?api=1&amp;query=Kh%C3%A1ch%20s%E1%BA%A1n%2C%20ph%C6%B0%E1%BB%9Dng%20Y%C3%AAn%20H%C3%B2a%2C%20H%C3%A0%20N%E1%BB%99i\"><span aria-hidden=\"true\">🏨</span>Lưu trú</a><a target=\"_blank\" rel=\"noopener noreferrer\" data-q=\"Giặt là\" href=\"https://www.google.com/maps/search/?api=1&amp;query=Gi%E1%BA%B7t%20l%C3%A0%2C%20ph%C6%B0%E1%BB%9Dng%20Y%C3%AAn%20H%C3%B2a%2C%20H%C3%A0%20N%E1%BB%99i\"><span aria-hidden=\"true\">🧺</span>Giặt là</a></div><p class=\"info\">Chọn một loại hình để mở Google Maps. Kết quả có thể gồm địa điểm ngoài phường.</p></dialog></section>" : '')/*YH_FILES_END*/+searchBox('listSearch','Tìm nội dung…')+`<div id="list" class="${k==='news'?'news-feed':''}"></div>`+ (k==='news'?`<div class="card">${ext(D.portal,'Xem tin mới nhất','primary')}</div>`:'');const draw=q=>{const rows=filterList(D[k],q);$('#list').innerHTML=k==='news'?newsFeed(rows,!q.trim()):rows.map(card).join('')||'<p class="empty">Không tìm thấy nội dung.</p>'};draw('');$('#listSearch').oninput=e=>draw(e.target.value)}window.scrollTo(0,0)}
+const st=document.createElement('style');st.id='yhLayout';st.textContent='@media(min-width:621px){#view .yhLocal .tile:last-child:nth-child(odd){grid-column:1/-1}}@media(min-width:621px){#view .yhLocal{grid-template-columns:repeat(2,minmax(0,1fr))!important}}#view #tiles{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr;gap:10px}#view #tiles .tile{min-width:0;height:auto;justify-content:flex-start;padding:16px 8px}#view #tiles .label{line-height:1.35;text-wrap:balance}#view #tiles .sub{line-height:1.35;text-wrap:balance}@media(min-width:860px){#view #tiles{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px}#view #tiles .tile{padding:20px 10px}}.yhReturnBar,.yhGrades{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:14px 0}.yhReturnBar{justify-content:space-between}.yhReturnBar a,.yhGrades button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #cce3e1;background:white;color:#08655f;font:650 14px system-ui;padding:0 11px;border-radius:13px;text-decoration:none;cursor:pointer}.yhReturnBar a:first-child{background:#dbf3ed;border-color:transparent}.yhGrades button[aria-pressed=true]{background:#08675e;color:white}.yhGrades button{border-radius:24px}.yhReturnBar+.pagehead{margin-top:6px}#mapArea{scroll-margin-top:90px}@media(max-width:620px){#view .yhLocal{grid-template-columns:1fr!important}#view .yhLocal .tile{display:grid;grid-template-columns:54px 1fr;text-align:left;min-height:0;gap:4px 12px;padding:15px}#view .yhLocal .iconbox{grid-row:1/3}#view .yhLocal .label,#view .yhLocal .sub{text-align:left;margin:0}}';document.head.append(st)}let k=location.hash.slice(1)||'home';const g=k.startsWith('guide/')?D.learning.find(x=>x.id===k.slice(6)):null;if(!byId(k)&&!['home','maps','shops'].includes(k)&&!k.startsWith('shop/')&&!g)k='home';chosen=0;const v=$('#view');navigation(k);if(g){v.innerHTML=guide(g)}else if(k==='home'){v.innerHTML=home();$('#homeSearch').oninput=e=>{let rows=(e.target.value.trim()?sections:yhMenu).filter(s=>match(s.slice(1,3).join(' '),e.target.value));const q=e.target.value.trim();$('#tiles').innerHTML=rows.length?rows.map(tile).join(''):'<p class="empty">Không tìm thấy tiện ích phù hợp.</p>';const hits=q?YHSync.groups.filter(key=>!['policy','business'].includes(key)).flatMap(key=>filterList(D[key],q).map(x=>({key,x}))).slice(0,15):[];$('#homeResults').innerHTML=q?`<div class="card"><h3>Kết quả nội dung</h3>${hits.map(({key,x})=>`<p><a href="#${key==='learning'?'guide/'+esc(x.id):key}">${esc(x.title||x.name)}</a> <span class="small">· ${esc(byId(key)[1])}</span></p>`).join('')||'<p>Không tìm thấy nội dung.</p>'}</div>`:''}}else if(['local','policy','shops'].includes(k)||k.startsWith('shop/')){yhPublic(v,k)}else if(k==='maps'){v.innerHTML=head('maps','Chọn loại địa điểm bạn muốn tìm.')+`<div class="tiles">${['support','heritage','shopping','schools','health','parks','bvt'].map(x=>tile(byId(x))).join('')}</div>`}else if(k==='bvt'){const yhBVT=yhLocations.bvt;v.innerHTML=mapsPage(k);const q=$('#listSearch'),bar=document.createElement('div');bar.className='yhGrades';q.placeholder='Nhà cung cấp, tên phố hoặc số nhà…';let selected='Tất cả';q.oninput=()=>{chosen=0;for(const b of bar.children)b.setAttribute('aria-pressed',String(selected===b.textContent));drawMap(k,yhBVT.filter(x=>(selected==='Tất cả'||selected===x.category)&&norm(q.value.trim()).split(/\s+/).every(t=>norm([x.name,x.category,x.address].join(' ')).includes(t))))};for(const t of ['Tất cả','Bưu chính','Viễn thông','Bán lẻ thiết bị']){let b=document.createElement('button');b.textContent=t;b.onclick=()=>{selected=t;q.oninput()};bar.append(b)}$('#mapArea').before(bar);q.oninput()}else if(k==='parks'){const yhParks=yhLocations.parks;v.innerHTML=mapsPage(k);const q=$('#listSearch');q.placeholder='Tên công viên, vườn hoa hoặc tên phố…';q.setAttribute('aria-label',q.placeholder);q.oninput=()=>{chosen=0;drawMap(k,filterList(yhParks,q.value.trim()))};q.oninput()}else if(k==='health'){yhClinicList(v,yhLocations.health)}else if(k==='schools'){yhSchoolList(v,yhLocations.schools)}else if(k==='support'){supportPage(v);return}else if(['heritage','shopping'].includes(k)){v.innerHTML=mapsPage(k);drawMap(k,D[k]);$('#listSearch').oninput=e=>{chosen=0;drawMap(k,filterList(D[k],e.target.value))}}else if(k==='contact'){v.innerHTML=contact()}else if(k==='learning'){v.innerHTML=learning();v.querySelector('#yhExam').insertAdjacentHTML('afterbegin','<a href="./luyen-tap.html?v=2" style="display:block;background:#07695f;color:white;padding:16px 20px;border-radius:16px;margin:14px 0;text-decoration:none"><strong>Thi thử đánh giá năng lực số →</strong><br><span style="font-size:14px">Chọn từ 10 đến 60 câu · Xem kết quả và giải thích</span></a>');const draw=q=>{$('#list').innerHTML=filterList(D.learning,q).map(x=>`<a style="display:block;padding:14px 2px;border-bottom:1px solid #daeae8;color:#006a60" href="#guide/${esc(x.id)}">${esc(x.title)} →</a>`).join('')||'<p class="empty">Không tìm thấy học liệu.</p>'};draw('');$('#listSearch').oninput=e=>draw(e.target.value)}else if(k==='dvc'){v.innerHTML=head(k,'Truy cập hệ thống dịch vụ công quốc gia.')+ext(D.dvc,'Mở Cổng Dịch vụ công Quốc gia','primary')}else{const desc={news:'Tối đa 10 tin mới nhất từ Trang thông tin điện tử phường Yên Hòa.',business:'Thông tin và đường dẫn hỗ trợ hộ kinh doanh, doanh nghiệp.',policy:'Tra cứu thông tin và văn bản từ các nguồn chính thức.'};v.innerHTML=head(k,desc[k])+(k==='news'?newsUpdated():'')/*YH_FILES_START*/+(k==='business'?"<section id=\"yhkd\"><style>\n#yhkd{color:#153946;font:16px/1.45 system-ui;margin:18px auto 28px}#yhkd h2{font-size:22px;color:white;background:linear-gradient(100deg,#09596e,#087d71);padding:20px 16px;border-radius:18px;margin:0}\n#yhkd h3{font-size:16px;color:#075f56;margin:21px 0 9px}\n#yhkd a,#yhkd summary{font:650 16px/1.4 system-ui;color:#163c49;display:flex;align-items:center;gap:12px;padding:14px 12px;background:white;border:1px solid #dce9e9;border-radius:16px;cursor:pointer;text-decoration:none;margin-bottom:8px}\n#yhkd a:after,#yhkd summary:after{content:'↗';margin-left:auto;color:#087267;font-size:20px}\n#yhkd summary:after{content:'＋'}#yhkd details[open] summary:after{content:'−'}\n#yhkd a:hover,#yhkd summary:hover{background:#eaf8f4}\n#yhkd i{background:#e3f5ef;padding:8px;border-radius:12px;color:#066e65;display:flex}\n#yhkd small{display:block;font:400 13px/1.4 system-ui;color:#526977;margin-top:3px}\n#yhkd p{margin:10px 14px 18px}#yhkd summary::-webkit-details-marker{display:none}\n#yhkd button{cursor:pointer;border:none;font:600 16px/1.4 system-ui;color:#075e59;background:#e3f5ef;padding:13px;border-radius:14px;text-align:left;margin:0}\n#yhkd .wide{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}\n#yhkd dialog{box-sizing:border-box;position:fixed;inset:0;width:min(540px,100%);max-width:100%;max-height:95dvh;margin:auto;border:0;border-radius:22px;background:#f2f7f8;padding:16px;color:#163c49;overflow:auto;overscroll-behavior:contain}\n#yhkd dialog::backdrop{background:#0a303bc4}\n#yhkd dialog h2{font-size:20px;margin:12px 0}\n#yhkd .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}\n#yhkd .grid a{display:block;margin:0;padding:13px;font-size:15px}\n#yhkd .grid a:after{display:none}#yhkd .grid span{display:block;font-size:23px;margin-bottom:5px}\n#yhkd input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #a9c6c8;border-radius:12px;font:16px system-ui;margin:6px 0 14px}\n#yhkd ol{padding-left:30px}#yhkd li{margin-bottom:9px;padding-right:10px}\n#yhkd .info{font-size:14px;color:#496572;margin:10px 0}\n#yhkd details{margin-bottom:10px}#yhkd summary{list-style:none}\n#yhkd .files{background:#e6f6f1;border-color:#bee1d6}\n@media(max-width:550px){#yhkd dialog{height:100dvh;max-height:100dvh;border-radius:0}}\n#yhkd .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 14px}#yhkd .quick>button{display:flex;align-items:center;flex-direction:column;gap:9px;text-align:center;background:#e1f4ef;padding:15px 3px;font-size:14px}#yhkd .quick>button:nth-of-type(2){background:#e5edfd;color:#245493}#yhkd .quick>button:nth-of-type(3){background:#fff0d9;color:#854814}#yhkd .quick svg{width:29px;height:29px}#yhkd textarea{width:100%;box-sizing:border-box;border:1px solid #afcbcd;border-radius:12px;padding:12px;font:16px system-ui;margin:8px 0}#yhkd canvas{width:100%;margin-top:12px;border-radius:12px}#yhkd output{display:block;padding:12px 0;color:#965009}#yhkd button.save{background:#056e62;color:white}#yhkd .actions27{display:flex;flex-wrap:wrap;gap:8px}#yhkd button:hover{filter:brightness(.95)}#yhkd .quick dialog{text-align:left}</style><h2>Hôm nay bạn cần hỗ trợ gì?</h2><h3>Đăng ký và thuế</h3><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://dichvucong.gov.vn/tim-kiem-thu-tuc-hanh-chinh?formalityId=019d2bfb-d76d-737f-81b9-69258b07240b&amp;province=019bad30-cd82-76ed-b1cc-14070f806e01&amp;ministry=&amp;ward=019bad30-cd82-76ed-b1cc-4feb3f687c30&amp;searchType=PROVINCE&amp;commune=WARD&amp;provinceCode=01&amp;wardCode=00175\"><i><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 10l2-7h14l2 7H3zm2 0v11h14V10m-9 11v-7h4v7\"/></svg></i><span>Đăng ký thành lập hộ kinh doanh<small>UBND phường Yên Hòa · Cổng Dịch vụ công Quốc gia</small></span></a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://dangkykinhdoanh.gov.vn/vn/Pages/Huongdandangkydoanhnghiep.aspx\"><i><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 21V3h12v18M16 9h4v12H2M8 7h4M8 11h4M8 15h4\"/></svg></i><span>Chuyển hộ kinh doanh thành doanh nghiệp<small>Tra hồ sơ theo loại hình doanh nghiệp</small></span></a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://dichvucong.gdt.gov.vn/\"><i><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 9l9-6 9 6H3zm3 3v6m6-6v6m6-6v6M3 21h18\"/></svg></i><span>Kê khai và nộp thuế<small>Dịch vụ công Thuế</small></span></a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://hoadondientu.gdt.gov.vn/\"><i><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 3h14v18l-4-2-3 2-3-2-4 2zM9 8h6m-6 5h4\"/></svg></i><span>Tra cứu hóa đơn điện tử<small>Cổng hóa đơn điện tử của Cục Thuế</small></span></a><h3>Kinh doanh trên môi trường số</h3><div class=\"quick\"><button type=\"button\" onclick=\"this.nextElementSibling.showModal()\"><svg viewBox=\"0 0 24 24\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.7\" stroke-linejoin=\"round\"><path d=\"M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM13 13h4v4h4v4m-8 0v-4m8-4v1\"/></svg>Tạo mã QR</button><dialog aria-label=\"Tạo mã QR\" data-mode=\"qr\" oninput=\"this.querySelector('canvas').hidden=true;this.querySelector('output').textContent=''\"><button onclick=\"this.closest('dialog').close()\">← Quay lại</button><h2>Tạo mã QR</h2><p class=\"info\">Dán liên kết thực đơn, gian hàng hoặc vị trí Google Maps. Kiểm tra quyền xem trước khi in.</p><label>Tên cơ sở<input autocomplete=\"off\" name=\"name\" maxlength=\"480\" placeholder=\"Nhập tên cửa hàng\"></label><label>Liên kết công khai<input autocomplete=\"off\" name=\"url\" maxlength=\"480\" placeholder=\"https://…\"></label><div class=\"actions27\"><button onclick=\"window.yhMake(this)\">Xem trước</button><button class=\"save\" onclick=\"window.yhMake(this,true)\">Lưu ảnh PNG</button></div><output role=\"status\"></output><canvas hidden></canvas><p class=\"info\">Thông tin chỉ được xử lý trên thiết bị. Ảnh không tự đăng lên ứng dụng.</p></dialog><button type=\"button\" onclick=\"this.nextElementSibling.showModal()\"><svg viewBox=\"0 0 24 24\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.7\" stroke-linejoin=\"round\"><path d=\"M2 5h20v14H2zM5 15q3-5 6 0m-1-5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M14 10h5m-5 4h4\"/></svg>Danh thiếp</button><dialog aria-label=\"Danh thiếp\" data-mode=\"card\" oninput=\"this.querySelector('canvas').hidden=true;this.querySelector('output').textContent=''\"><button onclick=\"this.closest('dialog').close()\">← Quay lại</button><h2>Danh thiếp</h2><p class=\"info\">Chỉ nhập thông tin bạn muốn chia sẻ với khách hàng.</p><label>Tên cơ sở<input autocomplete=\"off\" name=\"name\" maxlength=\"480\" placeholder=\"Nhập tên cửa hàng\"></label><label>Sản phẩm, dịch vụ<input autocomplete=\"off\" name=\"service\" maxlength=\"480\" placeholder=\"Ví dụ: May đo\"></label><label>Điện thoại kinh doanh<input autocomplete=\"off\" name=\"phone\" maxlength=\"480\" placeholder=\"Số liên hệ công khai\"></label><label>Địa chỉ<input autocomplete=\"off\" name=\"address\" maxlength=\"480\" placeholder=\"Tên phố, phường\"></label><label>Giờ mở cửa<input autocomplete=\"off\" name=\"hours\" maxlength=\"480\" placeholder=\"Ví dụ: 8h – 20h\"></label><div class=\"actions27\"><button onclick=\"window.yhMake(this)\">Xem trước</button><button class=\"save\" onclick=\"window.yhMake(this,true)\">Lưu ảnh PNG</button></div><output role=\"status\"></output><canvas hidden></canvas><p class=\"info\">Thông tin chỉ được xử lý trên thiết bị. Ảnh không tự đăng lên ứng dụng.</p></dialog><button type=\"button\" onclick=\"this.nextElementSibling.showModal()\"><svg viewBox=\"0 0 24 24\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.7\" stroke-linejoin=\"round\"><path d=\"M5 3h14v18H5zM8 8h8M8 12h8M8 16h5\"/></svg>Bảng giá</button><dialog aria-label=\"Bảng giá\" data-mode=\"price\" oninput=\"this.querySelector('canvas').hidden=true;this.querySelector('output').textContent=''\"><button onclick=\"this.closest('dialog').close()\">← Quay lại</button><h2>Bảng giá</h2><p class=\"info\">Dùng dấu | để ngăn tên và giá. Có thể nhập tối đa 12 dòng.</p><label>Tên cơ sở<input autocomplete=\"off\" name=\"name\" maxlength=\"480\" placeholder=\"Nhập tên cửa hàng\"></label><label>Mỗi dòng một món hoặc dịch vụ<textarea name=\"prices\" rows=\"5\" placeholder=\"Cà phê | 25.000 đ&#10;Trà sen | 30.000 đ\"></textarea></label><div class=\"actions27\"><button onclick=\"window.yhMake(this)\">Xem trước</button><button class=\"save\" onclick=\"window.yhMake(this,true)\">Lưu ảnh PNG</button></div><output role=\"status\"></output><canvas hidden></canvas><p class=\"info\">Thông tin chỉ được xử lý trên thiết bị. Ảnh không tự đăng lên ứng dụng.</p></dialog></div><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://support.google.com/business/answer/2911778?hl=vi\"><i><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 22S4 15 4 10a8 8 0 1 1 16 0c0 5-8 12-8 12ZM15 10a3 3 0 1 0-6 0 3 3 0 1 0 6 0\"/></svg></i><span>Đưa cửa hàng lên Google Maps<small>Thêm địa điểm hoặc nhận quyền quản lý</small></span></a><details><summary>Hướng dẫn mở gian hàng trực tuyến trên sàn thương mại điện tử</summary>\n<ol><li><strong>Chọn sàn.</strong> Mở trang dành cho nhà bán hàng bên dưới. Chọn đăng ký và xác thực số điện thoại hoặc email của bạn.</li>\n<li><strong>Chọn loại người bán.</strong> Chọn cá nhân, hộ kinh doanh hoặc doanh nghiệp theo lựa chọn của sàn và tư cách thực tế. Đọc điều kiện, phí và quy định về mặt hàng.</li>\n<li><strong>Xác minh thông tin.</strong> Chuẩn bị giấy tờ theo yêu cầu trên sàn. Chỉ tải lên trang chính thức của sàn. Không gửi giấy tờ hay mã OTP qua tin nhắn cho người hỗ trợ.</li>\n<li><strong>Thiết lập gian hàng.</strong> Điền tên, địa chỉ lấy và trả hàng, tài khoản nhận tiền. Gửi xét duyệt theo hướng dẫn.</li>\n<li><strong>Đăng sản phẩm đầu tiên.</strong> Chọn ngành hàng, thêm ảnh thật, nguồn gốc, giá, tồn kho và thông tin vận chuyển. Kiểm tra giấy tờ riêng của ngành hàng trước khi đăng.</li>\n<li><strong>Kiểm tra gian hàng.</strong> Khi được duyệt, xem thử như người mua và kiểm tra giá, phí giao hàng, chính sách đổi trả.</li></ol>\n<p class=\"info\">Hai sàn tham khảo. Thứ tự thao tác có thể khác nhau.</p>\n<a href=\"https://sellercenter.lazada.vn/\" target=\"_blank\" rel=\"noopener noreferrer\">Lazada • Trung tâm bán hàng</a>\n<a href=\"https://seller-vn.tiktok.com/account/register?channel=global_portal\" target=\"_blank\" rel=\"noopener noreferrer\">TikTok Shop • Đăng ký bán hàng</a></details>\n<h3>An toàn thực phẩm</h3><a href='./an-toan-thuc-pham.html'><span>Sổ tay An toàn thực phẩm<small>Ký cam kết, xin cấp giấy và tự công bố sản phẩm</small></span></a><h3>Chương trình hỗ trợ</h3><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.hotrodoanhnghiep.hanoi.gov.vn/\"><i><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 9l10-6 10 6-10 6zM6 12v6q6 4 12 0v-6M22 9v8\"/></svg></i><span>Tìm lớp tập huấn và chính sách hỗ trợ<small>Cổng hỗ trợ doanh nghiệp Hà Nội</small></span></a><h3>Gian hàng số</h3><a href='#shops'><span>Gian hàng số Yên Hòa<small>Giới thiệu sản phẩm, dịch vụ và chia sẻ mã QR</small></span></a></section>" : '')/*YH_FILES_END*/+searchBox('listSearch','Tìm nội dung…')+`<div id="list" class="${k==='news'?'news-feed':''}"></div>`+ (k==='news'?`<div class="card">${ext(D.portal,'Xem tin mới nhất','primary')}</div>`:'');const draw=q=>{const rows=filterList(D[k],q).filter(x=>k!=='business'||!['Đăng ký kinh doanh và thủ tục hành chính','Thông tin hỗ trợ hộ kinh doanh và doanh nghiệp','Nâng cao kỹ năng kinh doanh số'].includes(x.title.trim()));if(k==='business'&&!q){v.querySelector('#listSearch').closest('label').hidden=!rows.length;if(!rows.length){$('#list').innerHTML='';return}}$('#list').innerHTML=k==='news'?newsFeed(rows,!q.trim()):rows.map(card).join('')||'<p class="empty">Không tìm thấy nội dung.</p>'};draw('');$('#listSearch').oninput=e=>draw(e.target.value)}window.scrollTo(0,0)}
 window.addEventListener('hashchange',render);render();let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});$('#install').onclick=async()=>{if(installPrompt){const p=installPrompt;installPrompt=null;await p.prompt()}else if($('#installDialog').showModal){$('#installDialog').showModal()}else{alert('Mở menu trình duyệt → Thêm vào màn hình chính.')}};window.addEventListener('appinstalled',()=>{$('#install').hidden=true});if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#install').hidden=true;function network(){$('#offline').hidden=navigator.onLine}window.addEventListener('online',network);window.addEventListener('offline',network);network();if('serviceWorker'in navigator&&['https:','http:'].includes(location.protocol))navigator.serviceWorker.register('./sw.js').catch(console.warn);
 
 // Cập nhật nguồn công khai và dùng bản tải thành công gần nhất nếu mất mạng.
@@ -1839,3 +1840,2359 @@ new MutationObserver(mount).observe(document.querySelector('#view'),{childList:t
  const title=Array.from(foot.childNodes).find(n=>n.nodeType===3&&n.textContent.trim()==='Yên Hòa Số');
  if(title)title.replaceWith(box);else foot.prepend(box);
 })();
+
+function yhPublic(v,k){
+const groups=['schools','health','heritage','shopping','parks','bvt'],local=k==='local',policy=k==='policy',detail=k.startsWith('shop/');
+const home=local?head(k,''):policy?head(k,''):'<div class="yhReturnBar"><a href="'+(detail?'#shops':'#business')+'">← '+(detail?'Gian hàng số':'Hỗ trợ kinh doanh số')+'</a><a href="#home">Trang chủ</a></div><h1>Gian hàng số Yên Hòa</h1>';
+v.innerHTML=home+`<div id="yhpub"><style>
+#yhpub{font:15px/1.5 system-ui;color:#173d44;margin:12px auto 28px}#yhpub *{box-sizing:border-box}#yhpub .panel{background:linear-gradient(118deg,#085460,#007867);padding:17px;border-radius:18px;color:white}#yhpub .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr));gap:10px}#yhpub .panel input,#yhpub select,#yhpub textarea{width:100%;min-width:0;background:white;border:1px solid #d5e5e4;border-radius:12px;color:#143945;padding:11px;font:16px system-ui;min-height:45px;margin:5px 0}#yhpub .panel label{font-size:14px;font-weight:600;color:white}#yhpub .bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#yhpub .bar button,#yhpub .go{display:inline-block;background:#e2f3ef;color:#00625b;border-radius:12px;border:0;font-size:14px;font-weight:650;padding:11px 12px;min-height:43px;width:auto;cursor:pointer;text-decoration:none}#yhpub .bar [aria-pressed=true],#yhpub .go.main{background:#00675d;color:white}#yhpub article,#yhpub details{background:white;padding:16px;border:1px solid #d9e6e6;border-radius:17px;margin:10px 0;overflow-wrap:anywhere}#yhpub small,#yhpub .meta{color:#146860;font-size:13px;font-weight:600}#yhpub h3{font-size:18px;margin:7px 0}#yhpub p{margin:7px 0 12px}#yhpub summary{cursor:pointer;font-weight:650}#yhpub .cover{width:100%;max-height:300px;object-fit:cover;border-radius:13px}#yhpub .qr img{display:block;width:190px;max-width:100%;margin:6px auto;image-rendering:pixelated}#yhpub [hidden]{display:none!important}#yhpub #notice{font-size:13px;color:#495f62;margin:9px 0}#yhpub .panel button{background:white;color:#075c56;border-radius:12px;margin-top:8px;width:auto;padding:10px;border:none;font-weight:bold}
+</style><div id="notice" role="status">Đang tải dữ liệu…</div><div id="tools"></div><div id="results"></div><div id="more"></div></div>`;
+const f=x=>v.querySelector(x),notice=f('#notice'),tools=f('#tools'),res=f('#results'),more=f('#more');
+const taxa=['Trung ương','Thành phố','Phường'],topics=['Khoa học và công nghệ','Chuyển đổi số','Đổi mới sáng tạo'];
+let docs=[],stores=[],scope='',limit=20;
+const url=(u,t,main=false)=>safeURL(u)?`<a class="go ${main?'main':''}" target="_blank" rel="noopener noreferrer" href="${esc(safeURL(u))}">${esc(t)} ↗</a>`:'';
+const shoplink=x=>'<a class="go main" href="#shop/'+x.id+'">Xem gian hàng →</a>';
+const base=local?groups.flatMap(g=>(g==='heritage'||g==='shopping'?D[g]:yhLocations[g]).map(x=>({...x,id:null,kind:byId(g)[1]}))):[];
+const words=(s,q)=>norm(q.trim()).split(/\s+/).every(w=>norm(s).includes(w));
+const pic=x=>{let id=x.image.match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]{12,})/);return id?'<img class="cover" loading="lazy" alt="" referrerpolicy="no-referrer" onerror="this.remove()" src="https://drive.google.com/thumbnail?id='+id[1]+'&sz=w850">':''};
+function showShop(){
+const x=stores.find(x=>x.id===k.slice(5));if(!x){res.textContent='Gian hàng chưa có trong danh sách công khai.';return}
+const link='https://yenhoaso.github.io/Yen-Hoa-so/#shop/'+x.id,phone=x.tel.replace(/[ .()-]/g,'');
+res.innerHTML=`<article>${pic(x)}<small>${esc(x.kind)}</small><h3>${esc(x.name)}</h3><p>${esc(x.description)}</p><b>Địa chỉ</b><p>${esc(x.address)}</p>${x.hours?'<p>Giờ mở cửa · '+esc(x.hours)+'</p>':''}<div class="bar">${url(mapDir(x),'Chỉ đường',true)}${/^\+?\d{8,15}$/.test(phone)?'<a class="go" href="tel:'+phone+'">Gọi '+esc(x.tel)+'</a>':''}${url(x.web,'Trang cửa hàng')}${url(x.image,'Xem ảnh')}</div><small>Thông tin do cơ sở cung cấp.</small></article><article class="qr"><h3>Chia sẻ gian hàng</h3><div id="qpic"></div><div class="bar"><button id="copyShop">Sao chép liên kết</button></div><small id="linkout"></small></article>`;
+const qr=yhQR(0,'M');qr.addData(link);qr.make();f('#qpic').innerHTML=qr.createImgTag(6,24);const a=document.createElement('a');a.href=f('#qpic img').src;a.download=x.id+'.gif';a.className='go';a.textContent='Tải mã QR';f('.qr .bar').append(a);
+f('#copyShop').onclick=async()=>{try{await navigator.clipboard.writeText(link);f('#linkout').textContent='Đã sao chép liên kết.'}catch{f('#linkout').textContent=link}}
+}
+if(!detail){
+tools.innerHTML=`<div class="panel"><label>${policy?'Tra cứu văn bản công khai':local?'Bạn muốn tìm gì?':'Tìm gian hàng'}<input type="search" id="findY" placeholder="${policy?'Số ký hiệu, trích yếu, người dân được hỗ trợ gì…':'Tên cửa hàng, dịch vụ, địa điểm…'}"></label><div class="pair">${policy?'<label>Lĩnh vực<select id="area"><option value="">Tất cả lĩnh vực</option>'+topics.map(t=>'<option>'+t+'</option>').join('')+'</select></label>':'<label>Tên phố<input id="area" type="search" placeholder="Ví dụ: Trung Kính"></label>'}${policy?'<label>Loại văn bản<select id="docType"><option value="">Tất cả loại văn bản</option></select></label>':''}</div><button id="clearY">Xóa bộ lọc</button></div><div class="bar" id="scopes"></div>`;
+const options=policy?taxa:local?['Địa điểm','Gian hàng']:[];
+if(options.length){f('#scopes').innerHTML=['Tất cả',...options].map((x,i)=>'<button aria-pressed="'+(!i)+'">'+x+'</button>').join('');f('#scopes').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{scope=i?options[i-1]:'';f('#scopes').querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));limit=20;draw()})}
+tools.oninput=()=>{limit=20;draw()};f('#clearY').onclick=()=>{tools.querySelectorAll('select,input').forEach(el=>el.value='');scope='';if(f('#scopes button'))f('#scopes button').click();else draw()};
+if(local)more.innerHTML='<h2>Tra cứu theo nhóm</h2><div class="tiles yhLocal">'+groups.map(x=>tile(byId(x))).join('')+'</div><a class="go" href="#shops">Gian hàng số Yên Hòa →</a>';
+if(!policy&&!local)more.innerHTML='<details><summary>Chuẩn bị thông tin đăng ký gian hàng</summary><p>Chủ cơ sở chuẩn bị tên, ngành hàng, địa chỉ kinh doanh, giờ mở cửa, sản phẩm và thông tin liên hệ đồng ý công khai. Ảnh do cơ sở có quyền sử dụng.</p><p>Giai đoạn thí điểm, người quản lý nhập và duyệt từng gian hàng. Ứng dụng chưa tiếp nhận hồ sơ trực tuyến, đặt hàng hoặc thanh toán.</p></details>';
+}
+function draw(){
+if(detail)return showShop();
+let q=f('#findY').value.trim(),a=f('#area').value.trim();
+if(local&&!q&&!a&&!scope){res.innerHTML='';return}
+let list=policy?docs.filter(x=>(!scope||scope===x.group)&&(!a||x.topic===a)&&(!f('#docType').value||x.type===f('#docType').value)&&words([x.no,x.title,x.about,x.type,x.topic,x.date,x.group].join(' '),q)):[...(scope==='Gian hàng'?[]:base),...(scope==='Địa điểm'?[]:stores)].filter(x=>words(x.address,a)&&words([x.kind,x.name,x.address,x.description,x.alias,x.category].join(' '),q));
+res.innerHTML='<p role="status">'+(list.length?list.length+' '+(policy?'văn bản':'kết quả'):policy?'Chưa có văn bản phù hợp.':local?'Chưa có kết quả trong danh bạ.':'Chưa có gian hàng phù hợp.')+'</p>'+list.slice(0,limit).map(x=>policy?`<article><small>${esc(x.group)} · ${esc(x.type)} · ${esc(x.date)}</small><h3>${esc(x.no)} · ${esc(x.title)}</h3><small>${esc(x.topic)}</small><p>${esc(x.about)}</p>${url(x.file,'Mở văn bản',true)}</article>`:`<article><small>${x.id?'Gian hàng · ':''}${esc(x.kind)}</small><h3>${esc(x.name)}</h3><p>${esc(x.address)}</p>${x.id?'<p>'+esc(x.description)+'</p>':''}<div class="bar">${x.id?shoplink(x):url(mapSearch(x),'Xem bản đồ')}${url(mapDir(x),'Chỉ đường')}</div></article>`).join('')+(list.length>limit?'<button class="go" id="nextY">Xem thêm</button>':'')+(local&&(q||a)?url('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([q,a,'phường Yên Hòa','Hà Nội'].filter(Boolean).join(', ')),'Tìm thêm trên Google Maps'):'');
+if(f('#nextY'))f('#nextY').onclick=()=>{limit+=20;draw()}
+}
+if(local)draw();
+async function load(){
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12000);
+ try{
+ const resp=await fetch('https://docs.google.com/spreadsheets/d/13Mai70JYjIhtvZZAhTfZ3w3wXmL14e5v9vKJpWr_QgY/export?format=csv&gid=0',{credentials:'omit',cache:'no-store',signal:ctl.signal});
+ if(!resp.ok)throw Error();const rows=YHSync.parseCSV(await resp.text());
+ if(rows[0]?.[0]!=='Duyệt'||!rows.some(x=>x[0]==='GIANHANG'))throw Error();
+ let shop=false;const ids=new Set();
+ for(const row of rows){if(row[0]==='GIANHANG'){shop=true;continue}
+ const [state,id,c,d,e,h,g,i,j,l]=Array.from({length:10},(_,n)=>(row[n]||'').trim());
+ if(state!=='Công khai'||!/^[-_a-zA-Z0-9]{1,60}$/.test(id)||!c||!d||!e||ids.has(shop+id))continue;
+ if(shop){if(!g||!h)continue;stores.push({id,name:c,kind:d,address:e,hours:h,description:g,tel:i,web:j,image:l,query:c+', '+e+', Yên Hòa, Hà Nội'})}
+ else{if(!taxa.includes(c)||!topics.includes(g)||!i||!h||!j||!/^https:\/\/drive\.google\.com\//.test(l))continue;docs.push({id,group:c,no:d,date:e,type:h,topic:g,title:i,about:j,file:l})}
+ ids.add(shop+id)}
+ docs.sort((a,b)=>b.date.split('/').reverse().join('').localeCompare(a.date.split('/').reverse().join('')));
+ if(!v.contains(notice))return;
+ if(policy)f('#docType').innerHTML+=[...new Set(docs.map(x=>x.type))].map(t=>'<option>'+esc(t)+'</option>').join('');
+ notice.textContent=policy?'Khoa học và công nghệ · Chuyển đổi số · Đổi mới sáng tạo':local?'':'Danh bạ thí điểm · Thông tin do cơ sở cung cấp';draw()
+ }catch{if(v.contains(notice)){notice.textContent=local?'Chưa tải được gian hàng. Bạn vẫn có thể tra cứu địa điểm.':'Chưa tải được dữ liệu công khai. ';const b=document.createElement('button');b.className='go';b.textContent='Thử lại';b.onclick=()=>{notice.textContent='Đang tải…';load()};notice.append(b)}}finally{clearTimeout(timer)}
+}
+load()
+}
+
+function yhQR(n,level){
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+
+return qrcode(n,level)}
+/* MIT License — QR Code Generator, Copyright (c) 2009 Kazuhiko Arase
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. */
