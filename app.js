@@ -1823,3 +1823,11 @@ $('#back').onclick=()=>dlg.close();
 dlg.addEventListener('close',()=>host.parentElement?.style.removeProperty('touch-action'));function mount(){let photo=document.querySelector('#view .hero .yh-photo');if(photo&&!photo.contains(host)){photo.append(host);draw();refresh()}else if(!photo&&dlg.open)dlg.close()}
 new MutationObserver(mount).observe(document.querySelector('#view'),{childList:true,subtree:true});mount();
 })();
+;(()=>{
+ const foot=document.querySelector('footer.foot');
+ if(!foot||foot.querySelector('#yhConnect'))return;
+ const box=document.createElement('div');box.id='yhConnect';
+ box.attachShadow({mode:'open'}).innerHTML="<style>:host{display:block;max-width:390px;margin:0 auto 18px;color:#193b46;font:15px Arial,sans-serif;text-align:center}h3{font-size:15px;display:flex;align-items:center;gap:12px;margin:0 0 16px}h3:before,h3:after{content:\"\";height:1px;background:#d2e3e3;flex:1}a{display:inline-flex;align-items:center;gap:10px;background:white;border:1px solid #d5e5f7;border-radius:32px;padding:10px 16px 10px 11px;text-decoration:none;font-weight:bold;color:#1955a5;box-shadow:0 3px 9px #17364309}a:hover{background:#eaf3ff}svg{display:block}</style><h3>Chạm để kết nối</h3><a href=\"https://www.facebook.com/profile.php?id=61577707957378\" target=\"_blank\" rel=\"noopener noreferrer\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"12\" fill=\"#0866ff\"/><path fill=\"white\" d=\"M14 24v-9h3l.6-3.5H14V9q0-2 2-2h1.8V4Q12 3 11 6q-.7 1-.7 3v2.5H7V15h3.3v9\"/></svg>Facebook phường Yên Hòa <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><path d=\"M3 13L13 3M4 3H13V12\"/></svg></a>";
+ const title=Array.from(foot.childNodes).find(n=>n.nodeType===3&&n.textContent.trim()==='Yên Hòa Số');
+ if(title)title.replaceWith(box);else foot.prepend(box);
+})();
